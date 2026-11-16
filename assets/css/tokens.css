@@ -1,0 +1,194 @@
+/*
+ * Токени дизайн-системи «Розумний помічник»
+ * Джерело: Claude Design, полотно «Розумний помічник — дизайн-система»,
+ * аркуш «7. Зведена таблиця токенів». Значення перенесено без змін.
+ * Розміри шрифтів і висоти рядків записано в rem (1rem = 16px) з тими самими
+ * значеннями: так кнопки «А А А» (100 / 115 / 130 %) і масштаб браузера
+ * збільшують увесь текст (аркуш «2. Шрифти і розміри»).
+ * Темна тема: html[data-theme="dark"], а без вибору — за налаштуванням
+ * пристрою (prefers-color-scheme).
+ */
+
+:root {
+  --color-bg: #FBF5EA;
+  --color-surface: #FFFDF8;
+  --color-surface-alt: #F3E7D3;
+  --color-text: #1F1A16;
+  --color-text-muted: #4A423B;
+  --color-primary: #2F6B4F;
+  --color-accent: #C2410C;
+  --color-accent-hover: #9A3412;
+  --color-accent-pressed: #7C2D12;
+  --color-on-accent: #FFFFFF;
+  --color-account-hover-bg: #FBEDE3;
+  --color-border: #E6D7C0;
+  --color-border-strong: #8F7D63;
+  --color-focus: #2F6B4F;
+  --color-success: #2F6B4F;
+  --color-success-bg: #DCEBDF;
+  --color-bubble-border: #548564;
+  --color-warning-bg: #EAAA47;
+  --color-on-warning: #1F1A16;
+  --color-error: #B3261E;
+  --color-error-bg: #FCECEA;
+  --color-disabled-bg: #ECE3D4;
+  --color-disabled-text: #5E554C;
+  --fs-display: 3.5rem;  /* 56px */
+  --lh-display: 4.125rem;  /* 66px */
+  --fs-h1: 3rem;  /* 48px */
+  --lh-h1: 3.5rem;  /* 56px */
+  --fs-h2: 2.25rem;  /* 36px */
+  --lh-h2: 2.75rem;  /* 44px */
+  --fs-h3: 1.75rem;  /* 28px */
+  --lh-h3: 2.25rem;  /* 36px */
+  --fs-h4: 1.375rem;  /* 22px */
+  --lh-h4: 1.875rem;  /* 30px */
+  --fs-lead: 1.25rem;  /* 20px */
+  --lh-lead: 2rem;  /* 32px */
+  --fs-body: 1.125rem;  /* 18px */
+  --lh-body: 1.75rem;  /* 28px */
+  --fs-caption: 1rem;  /* 16px */
+  --lh-caption: 1.5rem;  /* 24px */
+  --fs-button: 1.125rem;  /* 18px */
+  --lh-button: 1.5rem;  /* 24px */
+  --fs-code: 1rem;  /* 16px */
+  --lh-code: 1.625rem;  /* 26px */
+  --fs-site-name: 2.125rem;  /* 34px */
+  --lh-site-name: 2.5rem;  /* 40px */
+  --fs-aaa-1: 1.125rem;  /* 18px */
+  --lh-aaa-1: 1.5rem;  /* 24px */
+  --fs-aaa-2: 1.375rem;  /* 22px */
+  --lh-aaa-2: 1.5rem;  /* 24px */
+  --fs-aaa-3: 1.625rem;  /* 26px */
+  --lh-aaa-3: 1.75rem;  /* 28px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-xs: 4px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 20px;
+  --radius-round: 999px;
+  --hairline: 1px;
+  --bar-h: 12px;
+  --size-icon: 20px;
+  --size-icon-l: 28px;
+  --size-tile: 52px;
+  --size-emblem: 60px;
+  --size-emblem-m: 44px;
+  --header-h: 96px;
+  --size-avatar: 64px;
+  --size-play: 72px;
+  --tap-min: 44px;
+  --button-h-s: 48px;
+  --button-h: 56px;
+  --field-h: 56px;
+  --border-w: 2px;
+  --focus-w: 3px;
+  --focus-offset: 3px;
+  --measure: 720px;
+  --container: 1200px;
+  --bp-tablet: 600px;
+  --bp-desktop: 1024px;
+  --bp-full-header: 1280px;
+  --font-heading: Rubik,Nunito,system-ui,sans-serif;
+  --font-body: Nunito,system-ui,sans-serif;
+  --font-code: 'JetBrains Mono',Consolas,monospace;
+}
+
+/* Телефон: до 599 px */
+@media (max-width: 599px) {
+  :root {
+    --fs-display: 2.25rem;  /* 36px */
+    --lh-display: 2.75rem;  /* 44px */
+    --fs-h1: 2.125rem;  /* 34px */
+    --lh-h1: 2.625rem;  /* 42px */
+    --fs-h2: 1.75rem;  /* 28px */
+    --lh-h2: 2.25rem;  /* 36px */
+    --fs-h3: 1.5rem;  /* 24px */
+    --lh-h3: 2rem;  /* 32px */
+    --fs-h4: 1.25rem;  /* 20px */
+    --lh-h4: 1.75rem;  /* 28px */
+    --fs-lead: 1.25rem;  /* 20px */
+    --lh-lead: 2rem;  /* 32px */
+    --fs-body: 1.125rem;  /* 18px */
+    --lh-body: 1.75rem;  /* 28px */
+    --fs-caption: 1rem;  /* 16px */
+    --lh-caption: 1.5rem;  /* 24px */
+    --fs-button: 1.125rem;  /* 18px */
+    --lh-button: 1.5rem;  /* 24px */
+    --fs-code: 1rem;  /* 16px */
+    --lh-code: 1.625rem;  /* 26px */
+    --fs-site-name: 1.625rem;  /* 26px */
+    --lh-site-name: 2rem;  /* 32px */
+    --fs-aaa-1: 1.125rem;  /* 18px */
+    --lh-aaa-1: 1.5rem;  /* 24px */
+    --fs-aaa-2: 1.375rem;  /* 22px */
+    --lh-aaa-2: 1.5rem;  /* 24px */
+    --fs-aaa-3: 1.625rem;  /* 26px */
+    --lh-aaa-3: 1.75rem;  /* 28px */
+  }
+}
+
+/* Темна тема — вибрана перемикачем */
+:root[data-theme="dark"] {
+  --color-bg: #1E1915;
+  --color-surface: #2A231D;
+  --color-surface-alt: #2A231D;
+  --color-text: #F5EDE1;
+  --color-text-muted: #CDBFAE;
+  --color-primary: #8FCFA8;
+  --color-accent: #FF9A5C;
+  --color-accent-hover: #FFB485;
+  --color-accent-pressed: #E8803F;
+  --color-on-accent: #1E1205;
+  --color-account-hover-bg: #3A271C;
+  --color-border: #4A3F35;
+  --color-border-strong: #857463;
+  --color-focus: #FFD166;
+  --color-success: #8FCFA8;
+  --color-success-bg: #26352C;
+  --color-bubble-border: #5E8C6E;
+  --color-warning-bg: #EAAA47;
+  --color-on-warning: #1E1205;
+  --color-error: #FF8A80;
+  --color-error-bg: #3A2220;
+  --color-disabled-bg: #3A322B;
+  --color-disabled-text: #B3A696;
+}
+
+/* Темна тема — за налаштуванням пристрою, якщо перемикач не чіпали */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #1E1915;
+    --color-surface: #2A231D;
+    --color-surface-alt: #2A231D;
+    --color-text: #F5EDE1;
+    --color-text-muted: #CDBFAE;
+    --color-primary: #8FCFA8;
+    --color-accent: #FF9A5C;
+    --color-accent-hover: #FFB485;
+    --color-accent-pressed: #E8803F;
+    --color-on-accent: #1E1205;
+    --color-account-hover-bg: #3A271C;
+    --color-border: #4A3F35;
+    --color-border-strong: #857463;
+    --color-focus: #FFD166;
+    --color-success: #8FCFA8;
+    --color-success-bg: #26352C;
+    --color-bubble-border: #5E8C6E;
+    --color-warning-bg: #EAAA47;
+    --color-on-warning: #1E1205;
+    --color-error: #FF8A80;
+    --color-error-bg: #3A2220;
+    --color-disabled-bg: #3A322B;
+    --color-disabled-text: #B3A696;
+  }
+}
