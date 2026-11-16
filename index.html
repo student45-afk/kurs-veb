@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Розумний помічник — сайт у розробці</title>
+  <meta name="description" content="Безкоштовний навчальний курс для людей 45–60 років про штучний інтелект. Сайт у розробці.">
+  <style>
+    /* Шрифти розміщуються на власному сервері (ТЗ п. 10), без запитів до Google.
+       Поки файлів у папці fonts/ немає, сторінка показує системні шрифти. */
+    @font-face {
+      font-family: "Rubik";
+      src: url("fonts/rubik-700.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Nunito";
+      src: url("fonts/nunito-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    /* Кольори: світла тема */
+    :root {
+      --color-bg: #FBF6EE;
+      --color-surface: #F3E9DA;
+      --color-text: #1F1A16;
+      --color-text-muted: #4A423B;
+      --color-accent: #9C4426;
+      --color-accent-bg: #F6DFD2;
+      --fs-display: clamp(2.25rem, 7vw, 3.5rem);
+      --fs-lead: clamp(1.25rem, 3vw, 1.5rem);
+      --fs-body: 1.125rem; /* 18 px */
+      --space-4: 16px;
+      --space-6: 32px;
+      --radius-l: 24px;
+    }
+    /* Темна тема — за налаштуванням пристрою */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1C1814;
+        --color-surface: #2A241E;
+        --color-text: #F5EDE1;
+        --color-text-muted: #CDBFAE;
+        --color-accent: #F0A07E;
+        --color-accent-bg: #3D2A20;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.55;
+      hyphens: manual;
+    }
+    main {
+      width: 100%;
+      max-width: 40rem;
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border-radius: var(--radius-l);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 var(--space-4);
+      font-family: "Rubik", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: var(--fs-display);
+      line-height: 1.15;
+    }
+    .lead {
+      margin: 0 auto var(--space-6);
+      max-width: 34ch;
+      font-size: var(--fs-lead);
+      color: var(--color-text-muted);
+    }
+    .about {
+      margin: 0 0 var(--space-6);
+      text-align: left;
+    }
+    .about h2 {
+      margin: 0 0 var(--space-4);
+      font-family: "Rubik", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .about p { margin: 0 0 var(--space-4); }
+    .about ol {
+      margin: 0;
+      padding-left: 1.5em;
+    }
+    .about li + li { margin-top: 8px; }
+    .status {
+      display: inline-block;
+      margin: 0;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--color-accent-bg);
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Розумний помічник</h1>
+    <p class="lead">Безкоштовний навчальний курс для людей 45–60 років: як перестати боятися штучного інтелекту (ШІ) і користуватися ним у повсякденних справах</p>
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Про курс</h2>
+      <p>Курс складається з 24 занять у 4 модулях. Заняття можна проходити по порядку або вибірково й повертатися до будь-якого. Ви навчитеся користуватися ChatGPT, Gemini і Codex для повсякденних справ.</p>
+      <p>З першого заняття кожен створює свого ШІ-помічника зі своїм характером і темою: садівництво, родинні рецепти, історія міста, подорожі. Усе про нього збирається в «паспорті помічника», який росте від заняття до заняття.</p>
+      <ol>
+        <li>Слово: листи, тексти й родинна історія</li>
+        <li>Цифри без паніки: таблиці й перевірка даних</li>
+        <li>Своя сторінка: дизайн і доступність</li>
+        <li>Майстерня з Codex: власна програма й сайт</li>
+      </ol>
+    </section>
+    <p class="status">Сайт у розробці</p>
+  </main>
+</body>
+</html>
