@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Програма курсу — Розумний помічник</title>
+  <meta name="description" content="Програма безкоштовного курсу «Розумний помічник»: 24 заняття в 4 модулях.">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="index.html"><img src="assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="index.html">Головна</a>
+          <a class="nav-link" href="program.html" aria-current="page">Програма курсу</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="index.html"><img src="assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="program.html" aria-current="page">Програма курсу</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <div class="intro">
+          <p class="eyebrow">Безкоштовний навчальний курс</p>
+          <h1 class="h1">Програма курсу</h1>
+          <p class="lead">4 модулі й 24 заняття: від першого вдалого запиту до власної маленької програми й сторінки в інтернеті. Проходьте по порядку або обирайте потрібне й повертайтеся до будь-якого заняття.</p>
+        </div>
+        <div class="progress-card">
+          <div class="info">
+            <p style="margin:0;font-weight:700">Ваш прогрес: пройдено 0 з 24 занять</p>
+            <div class="progress-bar" role="progressbar" aria-label="Пройдено 0 з 24 занять" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span style="width:0%"></span></div>
+          </div>
+          <a class="btn btn-primary" href="#m1">Почати з модуля 1</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="project-title">
+      <div class="container">
+        <div class="intro" style="gap:var(--space-3)">
+          <p class="eyebrow">Наскрізний проєкт</p>
+          <h2 class="h2" id="project-title">Ваш власний ШІ-помічник</h2>
+          <p class="muted" style="margin:0">З першого заняття ви створюєте помічника зі своїм характером і темою: садівництво, родинні рецепти, історія вашого міста чи підготовка до подорожі. Усе про нього збирається в «паспорті помічника», який росте від заняття до заняття.</p>
+        </div>
+        <div class="stage-grid">
+          <div class="card">
+            <p class="stage">Після модуля 1</p>
+            <p>Пише запити, які з першого разу дають потрібний результат</p>
+            <p class="muted"><b>Помічник отримує:</b> характер, постійні інструкції, приклади розмов</p>
+            <p class="muted"><b>Де живе:</b> проєкт у ChatGPT</p>
+          </div>
+          <div class="card">
+            <p class="stage">Після модуля 2</p>
+            <p>Розбирається в таблицях і помічає маніпуляції з цифрами</p>
+            <p class="muted"><b>Помічник отримує:</b> довідку з фактами й тест із правильними відповідями</p>
+            <p class="muted"><b>Де живе:</b> ChatGPT + Google Таблиці</p>
+          </div>
+          <div class="card">
+            <p class="stage">Після модуля 3</p>
+            <p>Має власну сторінку з українськими шрифтами й альт-текстом</p>
+            <p class="muted"><b>Помічник отримує:</b> аватар, стиль, сторінку для розмови</p>
+            <p class="muted"><b>Де живе:</b> прототип у Canvas</p>
+          </div>
+          <div class="card">
+            <p class="stage">Після модуля 4</p>
+            <p>Створює з Codex маленьку програму й публікує сайт</p>
+            <p class="muted"><b>Помічник отримує:</b> власні вміння, захист, сторінку в інтернеті</p>
+            <p class="muted"><b>Де живе:</b> сайт на GitHub Pages</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="modules-title">
+      <div class="container">
+        <h2 class="h2" id="modules-title" style="margin-bottom:var(--space-5)">Модулі й заняття</h2>
+        <div class="modules">
+
+          <article class="module" id="m1" aria-labelledby="m1-title">
+            <div class="module-head">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+              <span class="module-num">Модуль 1 · 4 заняття</span>
+            </div>
+            <h3 id="m1-title">Слово: листи, тексти й родинна історія</h3>
+            <p class="meta muted"><b>Інструменти:</b> ChatGPT, Gemini<br><b>Результат:</b> родинний літопис, постійні інструкції й перша версія вашого помічника</p>
+            <ol class="lessons">
+              <li><h4><span class="n">Заняття 1</span> — Чому ШІ не розуміє з півслова — і як це виправити</h4><p>П’ять частин доброго запиту — роль, мета, обставини, формат, обмеження — і переписуємо слабкий запит «напиши привітання з ювілеєм».</p></li>
+              <li><h4><span class="n">Заняття 2</span> — Родинний літопис: проєкт у ChatGPT як пам’ять</h4><p>Проєкт із файлами й інструкціями для однієї теми, а також що можна довіряти ШІ, а які дані — ніколи.</p></li>
+              <li><h4><span class="n">Заняття 3</span> — Лист і промова в Canvas</h4><p>Офіційний лист до ОСББ і тост на свято: точкові правки, версії, ваш власний голос.</p></li>
+              <li><h4><span class="n">Заняття 4</span> — Дайджест тижня від помічника</h4><p>Повний цикл: зібрати новини клубу чи громади, написати чернетку, перевірити факти в Gemini й отримати фінал.</p></li>
+            </ol>
+          </article>
+
+          <article class="module" id="m2" aria-labelledby="m2-title">
+            <div class="module-head">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+              <span class="module-num">Модуль 2 · 4 заняття</span>
+            </div>
+            <h3 id="m2-title">Цифри без паніки: таблиці й перевірка даних</h3>
+            <p class="meta muted"><b>Інструменти:</b> ChatGPT (аналіз даних), Google Таблиці, Google Форми, Gemini<br><b>Результат:</b> сімейний бюджет, щомісячний звіт і вміння розпізнати маніпуляцію цифрами</p>
+            <ol class="lessons">
+              <li><h4><span class="n">Заняття 1</span> — Комунальні платежі в цифрах</h4><p>Завантажуємо таблицю платежів за рік, прибираємо дублікати й пропуски, будуємо зрозумілий графік.</p></li>
+              <li><h4><span class="n">Заняття 2</span> — Сімейний бюджет у Google Таблицях</h4><p>Формули SUM, AVERAGE, IF: просимо ШІ пояснити формулу й знайти помилку — і перевіряємо самі.</p></li>
+              <li><h4><span class="n">Заняття 3</span> — Регулярний звіт для клубу чи ОСББ</h4><p>Анонімне опитування в Google Формах і проєкт, який щомісяця робить звіт за одним зразком.</p></li>
+              <li><h4><span class="n">Заняття 4</span> — Ловець маніпуляцій</h4><p>«Чудо-засіб допомагає 9 з 10»: збіг — ще не причина, обрізана вісь графіка, вибрані цифри.</p></li>
+            </ol>
+          </article>
+
+          <article class="module" id="m3" aria-labelledby="m3-title">
+            <div class="module-head">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/></svg></span>
+              <span class="module-num">Модуль 3 · 4 заняття</span>
+            </div>
+            <h3 id="m3-title">Своя сторінка: дизайн і доступність</h3>
+            <p class="meta muted"><b>Інструменти:</b> Canvas у ChatGPT або Gemini, Google Fonts, перевірка контрасту WebAIM<br><b>Результат:</b> власна сторінка — родинні рецепти, хобі чи невелика справа — зручна й на телефоні</p>
+            <ol class="lessons">
+              <li><h4><span class="n">Заняття 1</span> — Технічне завдання через інтерв’ю</h4><p>Спершу опис, потім робота: ШІ ставить запитання по черзі, ви відповідаєте й викреслюєте зайве.</p></li>
+              <li><h4><span class="n">Заняття 2</span> — Дизайн-система вашої сторінки</h4><p>Кольори, шрифти, відступи, кнопки, а також головний блок, заклик до дії й футер.</p></li>
+              <li><h4><span class="n">Заняття 3</span> — Шрифти, контраст і альт-текст</h4><p>Шрифт із ґ, є, і, ї, контраст тексту й фону та опис зображень для людей, які не бачать.</p></li>
+              <li><h4><span class="n">Заняття 4</span> — Збираємо сторінку й перевіряємо на телефоні</h4><p>Повний цикл від завдання до робочої сторінки, а також авторське право, чужі фото й діпфейки.</p></li>
+            </ol>
+          </article>
+
+          <article class="module" id="m4" aria-labelledby="m4-title">
+            <div class="module-head">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4"/></svg></span>
+              <span class="module-num">Модуль 4 · 12 занять</span>
+            </div>
+            <h3 id="m4-title">Майстерня з Codex: власна програма й сайт</h3>
+            <p class="meta muted"><b>Інструменти:</b> Codex, GitHub і GitHub Pages, Gemini для перевірки<br><b>Результат:</b> нагадувач про ліки чи вікторина для онуків і ваш сайт в інтернеті</p>
+            <ol class="lessons">
+              <li><h4><span class="n">Заняття 1</span> — Знайомство з Codex</h4><p>Агент не радить, а робить — створює файли; режими дозволів і чому повний доступ не вмикаємо.</p></li>
+              <li><h4><span class="n">Заняття 2</span> — Безпека: пароль і ключ — тільки ваші</h4><p>Де зберігати ключі, чому їх не вставляють у чат і що робити з «шкідливими» інструкціями в тексті.</p></li>
+              <li><h4><span class="n">Заняття 3</span> — Як пояснити агентові задачу</h4><p>Файл AGENTS.md: знання й критерії перевірки замість «не помиляйся».</p></li>
+              <li><h4><span class="n">Заняття 4</span> — Чернетки з датами: Git і GitHub</h4><p>Збереження, до яких можна повернутися, і окрема гілка для експериментів.</p></li>
+              <li><h4><span class="n">Заняття 5</span> — Нагадувач про ліки</h4><p>Перша корисна програма: розклад прийому, нагадування, перевірка на телефоні.</p></li>
+              <li><h4><span class="n">Заняття 6</span> — Вікторина для онуків</h4><p>Питання окремо від коду, пояснення правильної відповіді, а перед збереженням читаємо зміни.</p></li>
+              <li><h4><span class="n">Заняття 7</span> — Зміст для сайту й перевірка фактів</h4><p>Глибоке дослідження теми, план сторінки, перевірка кожного факту за джерелом.</p></li>
+              <li><h4><span class="n">Заняття 8</span> — Публікація сайту на GitHub Pages</h4><p>Безкоштовна адреса ім’я.github.io і що таке домен і DNS — простими словами.</p></li>
+              <li><h4><span class="n">Заняття 9</span> — Інструкція для повторюваних задач і перехресна перевірка</h4><p>Codex пише, Gemini шукає помилки, Codex виправляє: 2–3 раунди.</p></li>
+              <li><h4><span class="n">Заняття 10</span> — Майстерня, частина 1: доводимо помічника до ладу</h4><p>Кожен завершує свого помічника й сторінку з ним.</p></li>
+              <li><h4><span class="n">Заняття 11</span> — Майстерня, частина 2: показ</h4><p>3 хвилини на розповідь про свого помічника й відгук «що сподобалося / що я б додав» — без оцінок.</p></li>
+              <li><h4><span class="n">Заняття 12</span> — Цифрова безпека: шахраї й фейки</h4><p>Дзвінки «з банку», підроблені голоси й відео, фішингові посилання, двофакторна автентифікація.</p></li>
+            </ol>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-success" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="rules-wrap">
+          <div class="rules">
+            <h2 class="h2" id="rules-title">Правила курсу</h2>
+            <ul class="checklist">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Не вводимо в чат особисті дані: номери документів і карток, паролі, адреси, медичні дані близьких.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ШІ помиляється: кожен важливий факт перевіряємо за джерелом або в другій моделі.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ключі й паролі — тільки ваші: їх не вставляють у чат і не показують іншим.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Без оцінок і рейтингів: кожен іде у своєму темпі.</span></li>
+            </ul>
+          </div>
+          <img class="rules-art" src="assets/img/busynka-support.webp" alt="Бусинка підтримує: тримає лапку біля серця, а другу простягає вперед" width="121" height="260">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="index.html">Головна</a>
+          <a href="program.html">Програма курсу</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -5,130 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Розумний помічник — сайт у розробці</title>
   <meta name="description" content="Безкоштовний навчальний курс для людей 45–60 років про штучний інтелект. Сайт у розробці.">
-  <style>
-    /* Шрифти розміщуються на власному сервері (ТЗ п. 10), без запитів до Google.
-       Поки файлів у папці fonts/ немає, сторінка показує системні шрифти. */
-    @font-face {
-      font-family: "Rubik";
-      src: url("fonts/rubik-700.woff2") format("woff2");
-      font-weight: 700;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Nunito";
-      src: url("fonts/nunito-400.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    /* Кольори: світла тема */
-    :root {
-      --color-bg: #FBF6EE;
-      --color-surface: #F3E9DA;
-      --color-text: #1F1A16;
-      --color-text-muted: #4A423B;
-      --color-accent: #9C4426;
-      --color-accent-bg: #F6DFD2;
-      --fs-display: clamp(2.25rem, 7vw, 3.5rem);
-      --fs-lead: clamp(1.25rem, 3vw, 1.5rem);
-      --fs-body: 1.125rem; /* 18 px */
-      --space-4: 16px;
-      --space-6: 32px;
-      --radius-l: 24px;
-    }
-    /* Темна тема — за налаштуванням пристрою */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --color-bg: #1C1814;
-        --color-surface: #2A241E;
-        --color-text: #F5EDE1;
-        --color-text-muted: #CDBFAE;
-        --color-accent: #F0A07E;
-        --color-accent-bg: #3D2A20;
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: var(--space-4);
-      background: var(--color-bg);
-      color: var(--color-text);
-      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: var(--fs-body);
-      line-height: 1.55;
-      hyphens: manual;
-    }
-    main {
-      width: 100%;
-      max-width: 40rem;
-      padding: var(--space-6);
-      background: var(--color-surface);
-      border-radius: var(--radius-l);
-      text-align: center;
-    }
-    h1 {
-      margin: 0 0 var(--space-4);
-      font-family: "Rubik", system-ui, sans-serif;
-      font-weight: 700;
-      font-size: var(--fs-display);
-      line-height: 1.15;
-    }
-    .lead {
-      margin: 0 auto var(--space-6);
-      max-width: 34ch;
-      font-size: var(--fs-lead);
-      color: var(--color-text-muted);
-    }
-    .about {
-      margin: 0 0 var(--space-6);
-      text-align: left;
-    }
-    .about h2 {
-      margin: 0 0 var(--space-4);
-      font-family: "Rubik", system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 1.75rem;
-      line-height: 1.25;
-      text-align: center;
-    }
-    .about p { margin: 0 0 var(--space-4); }
-    .about ol {
-      margin: 0;
-      padding-left: 1.5em;
-    }
-    .about li + li { margin-top: 8px; }
-    .status {
-      display: inline-block;
-      margin: 0;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: var(--color-accent-bg);
-      color: var(--color-accent);
-      font-weight: 700;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Розумний помічник</h1>
-    <p class="lead">Безкоштовний навчальний курс для людей 45–60 років: як перестати боятися штучного інтелекту (ШІ) і користуватися ним у повсякденних справах</p>
-    <section class="about" aria-labelledby="about-title">
-      <h2 id="about-title">Про курс</h2>
-      <p>Курс складається з 24 занять у 4 модулях. Заняття можна проходити по порядку або вибірково й повертатися до будь-якого. Ви навчитеся користуватися ChatGPT, Gemini і Codex для повсякденних справ.</p>
-      <p>З першого заняття кожен створює свого ШІ-помічника зі своїм характером і темою: садівництво, родинні рецепти, історія міста, подорожі. Усе про нього збирається в «паспорті помічника», який росте від заняття до заняття.</p>
-      <ol>
-        <li>Слово: листи, тексти й родинна історія</li>
-        <li>Цифри без паніки: таблиці й перевірка даних</li>
-        <li>Своя сторінка: дизайн і доступність</li>
-        <li>Майстерня з Codex: власна програма й сайт</li>
-      </ol>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="index.html"><img src="assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="index.html" aria-current="page">Головна</a>
+          <a class="nav-link" href="program.html">Програма курсу</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="index.html"><img src="assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="index.html" aria-current="page">Головна</a></li>
+          <li><a href="program.html">Програма курсу</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <div class="placeholder">
+          <p class="eyebrow">Безкоштовний навчальний курс</p>
+          <h1 class="display">Розумний помічник</h1>
+          <p class="lead">Безкоштовний навчальний курс для людей 45–60 років: як перестати боятися штучного інтелекту (ШІ) і користуватися ним у повсякденних справах</p>
+          <p class="status">Сайт у розробці</p>
+
+          <section class="card about" aria-labelledby="about-title">
+            <h2 class="h2" id="about-title">Про курс</h2>
+            <p>Курс складається з 24 занять у 4 модулях. Заняття можна проходити по порядку або вибірково й повертатися до будь-якого. Ви навчитеся користуватися ChatGPT, Gemini і Codex для повсякденних справ.</p>
+            <p>З першого заняття кожен створює свого ШІ-помічника зі своїм характером і темою: садівництво, родинні рецепти, історія міста, подорожі. Усе про нього збирається в «паспорті помічника», який росте від заняття до заняття.</p>
+            <ol>
+              <li>Слово: листи, тексти й родинна історія</li>
+              <li>Цифри без паніки: таблиці й перевірка даних</li>
+              <li>Своя сторінка: дизайн і доступність</li>
+              <li>Майстерня з Codex: власна програма й сайт</li>
+            </ol>
+            <a class="btn btn-primary" href="program.html">Переглянути програму курсу</a>
+          </section>
+        </div>
+      </div>
     </section>
-    <p class="status">Сайт у розробці</p>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="index.html">Головна</a>
+          <a href="program.html">Програма курсу</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
