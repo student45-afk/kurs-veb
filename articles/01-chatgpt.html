@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вісім авторів і одна ідея: як машина навчилася «читати» — Розумний помічник</title>
+  <meta name="description" content="Звідки взялися ChatGPT, Gemini і Codex: учень і гриби, вчителька, що читає твір, і бібліотека завбільшки з місто. Пояснюємо ідею 2017 року без складної науки.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html">Програма курсу</a>
+          <a class="nav-link" href="../articles.html" aria-current="page">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html">Програма курсу</a></li>
+          <li><a href="../articles.html" aria-current="page">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../index.html">Головна</a></li>
+            <li><a href="../articles.html">Статті</a></li>
+            <li><span aria-current="page">Стаття 1</span></li>
+          </ol>
+        </nav>
+        <article class="article" aria-labelledby="article-title">
+          <header class="article-head">
+            <p class="eyebrow">Стаття 1</p>
+            <h1 class="h1" id="article-title">Вісім авторів і одна ідея: як машина навчилася «читати»</h1>
+            <p class="article-meta">Читати близько 5 хвилин</p>
+          </header>
+          <p class="lead">Ви, мабуть, чули про ChatGPT, Gemini і Codex. Здається, що це три різні дива. Насправді всі вони виросли з однієї ідеї, яку 2017 року описали вісім дослідників Google <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>. Розберімо її без жодної складної науки.</p>
+          <h2>Учень і гриби</h2>
+          <p>Почнімо з нейромережі. Уявіть учня, якого вчать відрізняти їстівні гриби від отруйних. Спочатку він помиляється. Щоразу, коли бабуся каже: «Ні, це поганка», він трохи змінює свої внутрішні налаштування. Після тисяч прикладів учень уже сам впізнає гриби, хоча ніхто не записував для нього правил.</p>
+          <p>Нейромережа вчиться так само. Це багато простих «вузликів», які підлаштовуються під приклади, поки не почнуть давати правильну відповідь.</p>
+          <h2>Читання по одному слову</h2>
+          <p>Довгий час комп'ютери читали текст, як першокласник: слово за словом. Це було повільно. До кінця довгого речення машина вже погано пам'ятала його початок. Так працювали мовні моделі аж до середини 2010-х.</p>
+          <p>Уявіть, що ви читаєте роман, але щоразу бачите лише одне слово й мусите тримати в голові все, що прочитали раніше. Довго так не витримати. Машини теж плутались і губили нитку.</p>
+          <h2>Вчителька, що читає твір</h2>
+          <p>12 червня 2017 року вісім дослідників Google виклали в інтернеті статтю з назвою «Attention Is All You Need», тобто «Увага — це все, що потрібно» <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>. Вони запропонували новий устрій і назвали його Transformer, «трансформер». Він зовсім відмовився від читання по одному слову й спирається лише на механізм «уваги». До того ж навчається значно швидше <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>. Того ж року про нього розповіли на великій науковій конференції NeurIPS у Лонг-Біч <a class="cite" href="#source-2" aria-label="Джерело 2">[2]</a>.</p>
+          <p>Що таке «увага»? Уявіть досвідчену вчительку, яка читає твір. Вона бачить усе речення одразу і для кожного слова помічає, з якими іншими словами воно пов'язане.</p>
+          <p>Візьмімо речення: «Бабуся поклала ключі в сумку, бо вона поспішала». Хто поспішав: бабуся чи сумка? Людина розуміє одразу. Трансформер теж. Він «підсвічує» зв'язок між словом «вона» і словом «бабуся», а не «сумка».</p>
+          <h2>Бібліотека завбільшки з місто</h2>
+          <p>На такому устрої будують великі мовні моделі. Уявіть людину, яка прочитала бібліотеку завбільшки з місто й навчилася дуже добре вгадувати, яке слово має йти далі. Приблизно так працює й модель.</p>
+          <p>У неї є «ручки налаштування», їх називають параметрами. Чим їх більше, тим тонше можна підлаштувати модель. У моделі GPT-3 (2020 рік) їх 175 мільярдів. Це у 10 разів більше, ніж у будь-якої попередньої моделі такого типу <a class="cite" href="#source-3" aria-label="Джерело 3">[3]</a>.</p>
+          <h2>Чому машина вигадує</h2>
+          <p>Тут важливо розуміти одну річ. Така модель не «знає» правди, як довідник. Вона знає, як зазвичай пишуть люди. Тому іноді вигадує, причому переконливо й упевнено. Це не брехня в людському розумінні: машина просто продовжує текст так, як його зазвичай пишуть, і їй байдуже, чи збігається це з дійсністю.</p>
+          <p>Упевнений тон ще не доводить, що сказане правда. Якщо відповідь важлива для здоров'я, грошей чи документів, перевірте її в надійному джерелі.</p>
+          <h2>Хто ж винахідник?</h2>
+          <p>Часто можна почути: «Трансформер винайшов Ашиш Васвані». Це спрощення. Авторів було вісім, усі з Google Brain і Google Research <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>: Ашиш Васвані, Ноам Шазір, Нікі Пармар, Якоб Ушкорайт, Ліон Джонс, Ейдан Гомес, Лукаш Кайзер та Ілля Полосухін. У самій статті зазначено, що внесок кожного рівноцінний, а порядок імен випадковий <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>.</p>
+          <p>І ще одна дрібниця, яка вчить обережності. Стаття існує в кількох версіях. У першій результат перекладу з англійської на французьку становив 41,0 бала, в останній, від 2 серпня 2023 року, — 41,8 <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>. Тому серйозні автори завжди називають, яку саме версію цитують.</p>
+          <h2>Що далі</h2>
+          <p>Підсумуймо трьома картинками. Нейромережа вчиться на прикладах, як учень із грибами. «Увага» дає бачити зв'язки між словами, як досвідчена вчителька. А велика модель, «прочитавши» величезну бібліотеку, вгадує наступне слово.</p>
+          <p>Отже, і ChatGPT, і Gemini, і Codex стоять на одному «двигуні» з 2017 року <a class="cite" href="#source-1" aria-label="Джерело 1">[1]</a>. Але двигун ще не робить із машини співрозмовника. Як із начитаної машини зробили помічника, з яким можна розмовляти, читайте в наступній статті.</p>
+          <section class="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">Джерела</h2>
+            <ol>
+            <li id="source-1">Vaswani et al., «Attention Is All You Need», arXiv:1706.03762 (остання версія v7, 2 серпня 2023; перша версія v1 — 12 червня 2017). Наукова стаття. <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a> ; перша версія: <a href="https://arxiv.org/abs/1706.03762v1">https://arxiv.org/abs/1706.03762v1</a></li>
+            <li id="source-2">Посилання на публікацію в NeurIPS 2017 (у бібліографії arXiv:2104.04692). Наукова стаття. <a href="https://arxiv.org/pdf/2104.04692">https://arxiv.org/pdf/2104.04692</a></li>
+            <li id="source-3">Brown et al., «Language Models are Few-Shot Learners», arXiv:2005.14165 (28 травня 2020). Наукова стаття. <a href="https://arxiv.org/abs/2005.14165">https://arxiv.org/abs/2005.14165</a></li>
+            </ol>
+            <p class="muted"><em>Аналогії (учень і гриби, вчителька й твір, бібліотека завбільшки з місто) узято з додатка до дослідницького звіту.</em></p>
+          </section>
+          <div class="article-end">
+            <a class="btn btn-ghost" href="../articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Усі статті</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
