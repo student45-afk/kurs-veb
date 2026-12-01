@@ -15,7 +15,7 @@
 | `assets/js/site.js` | Розмір шрифту «А А А», перемикач теми, меню на телефоні |
 | `assets/fonts/` | Rubik і Nunito (WOFF2) + `OFL.txt` |
 | `assets/img/` | Емблема й Бусинка (WebP) |
-| `docs/TZ-rozumnyi-pomichnyk-v2.0.md` | ТЗ: навчальний сайт «Розумний помічник», версія 2.0 (В. Галкіна, 29.10.2026), у Markdown |
+| `docs/TZ-rozumnyi-pomichnyk-v2.0.md` | ТЗ: навчальний сайт «Розумний помічник», версія 2.0 (Вікторія, 29.10.2026), у Markdown |
 | `docs/audit-design-system.md` | Звіт «Дизайн-система: аудит і передача в Claude Code» |
 | `docs/design-system.md` | Як дизайн-система влаштована в коді, і що ще не перенесено |
 | `docs/plan.md` | План створення сайту на WordPress |
