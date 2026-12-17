@@ -354,6 +354,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .lessons h4 { margin: 0; padding: var(--space-2) 0; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; max-width: 760px; }
 .lessons h4 .n { color: var(--color-primary); white-space: nowrap; }
+.lesson-anchor { color: inherit; text-decoration: none; }
+.lesson-anchor:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+/* Заняття, відкрите за власним посиланням (program.html#m1-l3): підсвічене */
+.lessons li { scroll-margin-top: var(--space-5); }
+.lessons li:target {
+  margin: 0 calc(-1 * var(--space-4));
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  border-radius: var(--radius-m);
+  border-top-color: transparent;
+  background: var(--color-success-bg);
+  box-shadow: inset var(--focus-w) 0 0 var(--color-primary);
+}
 .lessons p { margin: 0; color: var(--color-text-muted); max-width: var(--measure); }
 
 /* Правила курсу */
@@ -533,7 +546,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lesson-link { display: block; min-height: var(--tap-min); padding: var(--space-2) 0; color: var(--color-text); text-decoration: none; }
 .lesson-link b { color: var(--color-primary); white-space: nowrap; }
 .lesson-link:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
-.lesson-links .more { color: var(--color-text-muted); padding: var(--space-1) 0; }
+.lesson-links .more .lesson-link { color: var(--color-text-muted); }
 .module-card > .btn { margin-top: auto; align-self: flex-start; }
 .program-cta {
   grid-column: 1 / -1;
