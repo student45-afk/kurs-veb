@@ -14,7 +14,8 @@
 | `assets/css/site.css` | Шрифти, основа сторінки й компоненти |
 | `assets/js/site.js` | Розмір шрифту «А А А», перемикач теми, меню на телефоні |
 | `assets/fonts/` | Rubik і Nunito (WOFF2) + `OFL.txt` |
-| `assets/img/` | Емблема (шапка й підвал) і Бусинка (WebP): `busynka-hello` — базовий образ, вітається (перший екран); `busynka-armchair-thinking`, `-thumbsup` — у зеленому кріслі (головна); `busynka-armchair-laptop` — у запасі; `busynka-support` — «Підтримка» (програма курсу) |
+| `assets/img/` | Емблема й пози Бусинки (WebP). Яку позу для якої дії брати — у `busynka.md` |
+| `busynka.md` | Бусинка: пози й дії — таблиця «дія → файл → коли використовуємо → alt» і правила |
 
 Дизайн-система: полотно в Claude Design «Розумний помічник — дизайн-система»,
 https://claude.ai/code/artifact/97204ee7-b5eb-4278-92a6-ced874350cfe
