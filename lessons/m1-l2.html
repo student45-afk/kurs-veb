@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заняття 2. Родинний літопис: проєкт у ChatGPT як пам’ять — Розумний помічник</title>
+  <meta name="description" content="Модуль 1, заняття 2: створюємо проєкт у ChatGPT з інструкціями й файлом для родинного літопису і з’ясовуємо, які дані можна довіряти ШІ, а які — ніколи.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html" aria-current="page">Програма курсу</a>
+          <a class="nav-link" href="../articles.html">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html" aria-current="page">Програма курсу</a></li>
+          <li><a href="../articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <p class="draft-note" role="note"><b>Чернетка.</b> Текст заняття підготувала Claude (ШІ). Перед публікацією його перевіряє людина: факти, назви кнопок і скриншоти.</p>
+
+    <div class="container lesson-wrap">
+      <button type="button" class="drawer-btn" aria-expanded="false" aria-controls="lesson-menu">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Заняття модуля 1 · 2 з 4</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <nav class="lesson-aside" id="lesson-menu" aria-labelledby="lesson-menu-title">
+        <div class="lesson-aside-top">
+          <h2 class="lesson-aside-title" id="lesson-menu-title">Заняття модуля 1</h2>
+          <button type="button" class="btn btn-ghost lesson-menu-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+          </button>
+        </div>
+        <div>
+          <p class="caption">Модуль 1</p>
+          <p class="lesson-aside-module">Слово: листи, тексти й родинна історія</p>
+        </div>
+        <div class="progress">
+          <span class="caption" data-progress-text>Пройдено 0 з 4 занять</span>
+          <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="lesson-list">
+          <li data-lesson="m1-l1"><a href="m1-l1.html"><span class="n">1</span><span>Заняття 1. Чому ШІ не розуміє з півслова — і як це виправити</span></a></li>
+          <li data-lesson="m1-l2"><a href="m1-l2.html" aria-current="page"><span class="n">2</span><span>Заняття 2. Родинний літопис: проєкт у ChatGPT як пам’ять <span class="caption">— ви тут</span></span></a></li>
+          <li data-lesson="m1-l3"><a href="../program.html#m1-l3"><span class="n">3</span><span>Заняття 3. Лист і промова в Canvas <span class="caption">— сторінка готується</span></span></a></li>
+          <li data-lesson="m1-l4"><a href="../program.html#m1-l4"><span class="n">4</span><span>Заняття 4. Дайджест тижня від помічника <span class="caption">— сторінка готується</span></span></a></li>
+        </ol>
+        <a class="lesson-aside-all" href="../program.html">Уся програма курсу</a>
+      </nav>
+
+      <article class="lesson" aria-labelledby="lesson-title">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../program.html">Програма курсу</a></li>
+            <li><a href="../program.html#m1">Модуль 1</a></li>
+            <li><span aria-current="page">Заняття 2</span></li>
+          </ol>
+        </nav>
+
+        <header class="lesson-head">
+          <p class="caption">Модуль 1 · заняття 2 · <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> приблизно 25 хвилин</p>
+          <h1 class="h1" id="lesson-title">Родинний літопис: проєкт у ChatGPT як пам’ять</h1>
+          <p class="caption">Перевірено: ще ні, це чернетка</p>
+        </header>
+
+        <div class="lesson-intro">
+          <img src="../assets/img/busynka-armchair-thinking.webp" alt="Бусинка в зеленому кріслі задумалася, підперши підборіддя лапкою" width="700" height="960">
+          <div class="bubble bubble-left">
+            <p><b>Бусинка:</b> пам’ятаєте, як у минулому занятті ми розповідали ШІ про маму Ганну? А тепер уявіть, що про кожен спогад треба щоразу пояснювати все заново: хто така Ганна, де жила родина, яким тоном писати. Втомлює, правда? Сьогодні зробимо для ШІ окрему «папку з пам’яттю» — і він більше не забуватиме головне.</p>
+          </div>
+        </div>
+
+        <section class="lesson-block" aria-labelledby="goals">
+          <h2 class="h2" id="goals">Що ви вивчите</h2>
+          <ul class="lesson-goals">
+            <li>що таке проєкт у ChatGPT і чим він кращий за звичайну розмову;</li>
+            <li>як створити проєкт «Родинний літопис» з постійними інструкціями й файлом;</li>
+            <li>які дані можна довіряти ШІ, а які — ніколи.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="steps">
+          <h2 class="h2" id="steps">Крок за кроком</h2>
+
+          <h3 class="lesson-step">Крок 1. Що таке проєкт</h3>
+          <p>Звичайна розмова з ChatGPT схожа на дзвінок: поговорили — і наступного разу починаєте з нуля. <b>Проєкт</b> схожий на теку на одну тему. У ній лежать ваші <b>інструкції</b> (як ШІ має працювати) і <b>файли</b> (що йому треба знати). Кожна нова розмова всередині проєкту вже знає і те, і інше.</p>
+          <p>Для родинного літопису це дуже зручно: імена, роки й міста ви пояснюєте один раз, а потім просто розповідаєте спогади.</p>
+
+          <h3 class="lesson-step">Крок 2. Створіть проєкт «Родинний літопис»</h3>
+          <p>У лівій панелі ChatGPT знайдіть розділ «Проєкти» і створіть новий проєкт. Назвіть його «Родинний літопис».</p>
+          <div class="shot" role="img" aria-label="Ліва панель ChatGPT: розділ «Проєкти» і кнопка створення нового проєкту">Місце для скриншота: розділ «Проєкти» в лівій панелі ChatGPT</div>
+          <p class="hint">На телефоні ліва панель відкривається кнопкою з рисками вгорі екрана.</p>
+
+          <h3 class="lesson-step">Крок 3. Додайте постійні інструкції</h3>
+          <p>У проєкті знайдіть поле для інструкцій. Це правила, які ШІ виконуватиме в кожній розмові цього проєкту. Скопіюйте заготовку й вставте її туди. Змінюйте сміливо: це ваш літопис.</p>
+          <div class="prompt">
+            <span class="lbl">Інструкції для проєкту</span>
+            <pre>Ти — уважний помічник, який допомагає мені складати родинний літопис.
+Пиши теплою, простою українською мовою, без пафосу.
+Коли я розповідаю спогад, оформи його в коротку розповідь на 1–2 абзаци.
+Імена, дати й місця бери лише з моїх повідомлень і файлів.
+Якщо чогось не знаєш — перепитай мене, нічого не вигадуй.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Зверніть увагу на два останні рядки. ШІ іноді «домальовує» те, чого не знає: може вигадати рік чи назву села. Ці рядки просять його так не робити.</p>
+
+          <h3 class="lesson-step">Крок 4. Додайте файл «Наша родина»</h3>
+          <p>Напишіть у звичайному текстовому документі коротку довідку про родину й додайте файл у проєкт. Наприклад:</p>
+          <div class="prompt">
+            <span class="lbl">Приклад файлу «Наша родина»</span>
+            <pre>Бабуся Марія (1932–2015), народилася в селі на Полтавщині, була кравчинею.
+Дідусь Петро (1930–2001), працював на залізниці.
+Їхні діти: Ганна (1955) і Василь (1958).
+Родина переїхала до Києва у 1963 році.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Імена, роки й міста — цього досить. Документи, адреси й номери сюди не потрібні: про це нижче, у блоці «Що можна довіряти ШІ».</p>
+
+          <div class="lesson-tip">
+            <img src="../assets/img/busynka-tip.webp" alt="Бусинка підняла пальчик, ніби має ідею, і тримає планшет" width="418" height="960" loading="lazy">
+            <div class="callout callout-tip">
+              <p><b>Порада від Бусинки.</b> Не треба писати все одразу. Почніть з трьох-чотирьох рядків, а файл доповнюйте, коли згадаєте щось нове. Інструкції теж можна змінити будь-коли.</p>
+            </div>
+          </div>
+
+          <h3 class="lesson-step">Крок 5. Розкажіть перший спогад</h3>
+          <p>Відкрийте нову розмову всередині проєкту й надішліть спогад. Пояснювати, хто така бабуся Марія, вже не треба: ШІ знайде це у файлі.</p>
+          <div class="prompt">
+            <span class="lbl">Промпт у проєкті</span>
+            <pre>Ось спогад для літопису: щоосені бабуся Марія шила нам із сестрою нові сукні до школи, а обрізки тканини віддавала на ковдру для ляльок. Оформи його як розповідь.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Коли спогадів набереться кілька, попросіть: «Склади з усіх наших розповідей хронологію родини за роками». Так поступово складеться справжній літопис.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="before-after">
+          <h2 class="h2" id="before-after">До і після</h2>
+          <div class="ba">
+            <div class="card">
+              <span class="badge-state badge-todo">До</span>
+              <p><b>Звичайна розмова:</b> щоразу пояснюєте, хто така бабуся Марія і яким тоном писати.</p>
+              <p class="hint">ШІ плутає імена й роки, стиль розповідей щоразу інший.</p>
+            </div>
+            <div class="card">
+              <span class="badge-state badge-done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Після</span>
+              <p><b>Проєкт:</b> інструкції й файл «Наша родина» діють у кожній розмові.</p>
+              <p class="hint">Ви просто розповідаєте спогад, а розповіді виходять в одному теплому стилі, з правильними іменами.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-safety" aria-labelledby="trust">
+          <img src="../assets/img/busynka-warning.webp" alt="Бусинка тримає жовту табличку зі знаком оклику й написом «Обережно»" width="722" height="903" loading="lazy">
+          <div class="callout callout-warn" role="note">
+            <div>
+              <h2 class="lesson-try-title" id="trust">Обережно: що можна довіряти ШІ, а що — ніколи</h2>
+              <p>Усе, що ви пишете в чат або додаєте файлом, зберігається на серверах компанії. Тому діємо як із листівкою: пишемо лише те, що не страшно, якщо прочитає хтось чужий.</p>
+              <div class="trust-grid">
+                <div>
+                  <p><b>Можна:</b></p>
+                  <ul>
+                    <li>імена й роки життя;</li>
+                    <li>назви сіл і міст;</li>
+                    <li>спогади, історії, рецепти;</li>
+                    <li>професії й захоплення.</li>
+                  </ul>
+                </div>
+                <div>
+                  <p><b>Ніколи:</b></p>
+                  <ul>
+                    <li>паролі й коди з SMS;</li>
+                    <li>номери й фото паспорта, ІПН, банківських карток;</li>
+                    <li>медичні дані близьких: діагнози, аналізи, виписки;</li>
+                    <li>точну адресу й номер телефону.</li>
+                  </ul>
+                </div>
+              </div>
+              <p>Пишете про живих родичів? Подумайте, чи були б вони не проти. Якщо сумніваєтеся, спитайте їх або не вказуйте подробиць.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-try" aria-labelledby="try">
+          <img src="../assets/img/busynka-armchair-laptop.webp" alt="Бусинка сидить у зеленому кріслі з ноутбуком на колінах" width="696" height="960" loading="lazy">
+          <div class="callout callout-try">
+            <h2 class="lesson-try-title" id="try">Тепер спробуйте самі</h2>
+            <ol>
+              <li>Створіть проєкт «Родинний літопис» і вставте в нього інструкції з кроку 3.</li>
+              <li>Напишіть файл «Наша родина» на 3–5 рядків: лише імена, роки й міста — і додайте його в проєкт.</li>
+              <li>Розкажіть у проєкті один спогад і попросіть оформити його як розповідь.</li>
+            </ol>
+            <p><b>Паспорт помічника.</b> У першому занятті ви обрали тему свого помічника. Тепер допишіть у паспорт 2–3 правила, як він має говорити. Наприклад: «тепло й просто», «коротко», «перепитує, якщо не знає». Це й будуть його постійні інструкції.</p>
+          </div>
+        </section>
+
+        <section class="card quiz" aria-labelledby="quiz-title">
+          <h2 class="h2" id="quiz-title">Перевірте себе: 3 питання</h2>
+          <p class="hint">Оцінок немає. Це лише для вас.</p>
+
+          <fieldset class="q">
+            <legend>1. Чим проєкт кращий за звичайну розмову?</legend>
+            <label class="opt"><input type="radio" name="q1" value="ok"><span>Інструкції й файли проєкту діють у кожній його розмові</span></label>
+            <label class="opt"><input type="radio" name="q1" value="no"><span>У проєкті ШІ ніколи не помиляється</span></label>
+            <p class="explain" hidden>Проєкт пам’ятає ваші правила й файли, тому не треба пояснювати все заново. Але помилитися ШІ може й тут, тож відповіді все одно перечитуємо.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. Що з цього не можна писати в чат?</legend>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Рік, коли родина переїхала до Києва</span></label>
+            <label class="opt"><input type="radio" name="q2" value="ok"><span>Номер паспорта бабусі</span></label>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Бабусин рецепт вареників</span></label>
+            <p class="explain" hidden>Номери документів, паролі, дані карток і медичні дані близьких не пишемо ніколи. Роки, міста й рецепти — можна.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. ШІ написав у розповіді рік, якого ви не називали. Що робити?</legend>
+            <label class="opt"><input type="radio" name="q3" value="no"><span>Залишити: ШІ, мабуть, знає краще</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ok"><span>Виправити й нагадати: «бери дати лише з моїх повідомлень»</span></label>
+            <p class="explain" hidden>ШІ може вигадувати подробиці. У родинному літописі правда важливіша за гарні слова, тому факти перевіряєте ви.</p>
+          </fieldset>
+
+          <button type="button" class="btn btn-outline quiz-check">Перевірити відповіді</button>
+          <p class="quiz-result" role="status"></p>
+        </section>
+
+        <section class="card feedback" aria-labelledby="feedback-title">
+          <h2 class="feedback-title" id="feedback-title">Чи було заняття корисним?</h2>
+          <div class="yesno">
+            <button type="button" class="btn btn-outline" data-feedback="yes">Так</button>
+            <button type="button" class="btn btn-outline" data-feedback="no">Не дуже</button>
+          </div>
+          <p class="feedback-result" role="status"></p>
+        </section>
+
+        <div class="done-note" role="status">
+          <div class="done-note-inner" hidden>
+            <img src="../assets/img/busynka-hug-laptop.webp" alt="Бусинка від задоволення заплющила очі й обіймає ноутбук" width="720" height="960" loading="lazy">
+            <p><b>Заняття пройдене!</b> Тепер у ШІ є пам’ять для вашого літопису. Наступне заняття чекає на вас, коли будете готові.</p>
+          </div>
+        </div>
+
+        <nav class="lnav" aria-label="Перехід між заняттями">
+          <a href="m1-l1.html" class="btn btn-outline prev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Попереднє заняття</a>
+          <button type="button" class="mark" aria-pressed="false" data-lesson-id="m1-l2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Позначити як пройдене</button>
+          <a href="../program.html#m1-l3" class="btn btn-primary next" aria-label="Наступне заняття: Лист і промова в Canvas (сторінка готується, відкриється опис у програмі курсу)">Наступне заняття<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
