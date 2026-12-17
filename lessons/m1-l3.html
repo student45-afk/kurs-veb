@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заняття 3. Лист і промова в Canvas — Розумний помічник</title>
+  <meta name="description" content="Модуль 1, заняття 3: пишемо в Canvas офіційний лист до ОСББ і тост на свято — точкові правки, версії тексту й ваш власний голос.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html" aria-current="page">Програма курсу</a>
+          <a class="nav-link" href="../articles.html">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html" aria-current="page">Програма курсу</a></li>
+          <li><a href="../articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <p class="draft-note" role="note"><b>Чернетка.</b> Текст заняття підготувала Claude (ШІ). Перед публікацією його перевіряє людина: факти, назви кнопок і скриншоти.</p>
+
+    <div class="container lesson-wrap">
+      <button type="button" class="drawer-btn" aria-expanded="false" aria-controls="lesson-menu">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Заняття модуля 1 · 3 з 4</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <nav class="lesson-aside" id="lesson-menu" aria-labelledby="lesson-menu-title">
+        <div class="lesson-aside-top">
+          <h2 class="lesson-aside-title" id="lesson-menu-title">Заняття модуля 1</h2>
+          <button type="button" class="btn btn-ghost lesson-menu-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+          </button>
+        </div>
+        <div>
+          <p class="caption">Модуль 1</p>
+          <p class="lesson-aside-module">Слово: листи, тексти й родинна історія</p>
+        </div>
+        <div class="progress">
+          <span class="caption" data-progress-text>Пройдено 0 з 4 занять</span>
+          <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="lesson-list">
+          <li data-lesson="m1-l1"><a href="m1-l1.html"><span class="n">1</span><span>Заняття 1. Чому ШІ не розуміє з півслова — і як це виправити</span></a></li>
+          <li data-lesson="m1-l2"><a href="m1-l2.html"><span class="n">2</span><span>Заняття 2. Родинний літопис: проєкт у ChatGPT як пам’ять</span></a></li>
+          <li data-lesson="m1-l3"><a href="m1-l3.html" aria-current="page"><span class="n">3</span><span>Заняття 3. Лист і промова в Canvas <span class="caption">— ви тут</span></span></a></li>
+          <li data-lesson="m1-l4"><a href="../program.html#m1-l4"><span class="n">4</span><span>Заняття 4. Дайджест тижня від помічника <span class="caption">— сторінка готується</span></span></a></li>
+        </ol>
+        <a class="lesson-aside-all" href="../program.html">Уся програма курсу</a>
+      </nav>
+
+      <article class="lesson" aria-labelledby="lesson-title">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../program.html">Програма курсу</a></li>
+            <li><a href="../program.html#m1">Модуль 1</a></li>
+            <li><span aria-current="page">Заняття 3</span></li>
+          </ol>
+        </nav>
+
+        <header class="lesson-head">
+          <p class="caption">Модуль 1 · заняття 3 · <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> приблизно 25 хвилин</p>
+          <h1 class="h1" id="lesson-title">Лист і промова в Canvas</h1>
+          <p class="caption">Перевірено: ще ні, це чернетка</p>
+        </header>
+
+        <div class="lesson-intro">
+          <img src="../assets/img/busynka-support.webp" alt="Бусинка підтримує: тримає лапку біля серця, а другу простягає вперед" width="242" height="520">
+          <div class="bubble bubble-left">
+            <p><b>Бусинка:</b> сьогодні напишемо офіційний лист до ОСББ і тост на свято. Багато хто боїться, що з ШІ текст вийде «чужим», ніби його написав робот. Не хвилюйтеся: ШІ лише підкаже слова, а голос залишиться вашим. Я поруч!</p>
+          </div>
+        </div>
+
+        <section class="lesson-block" aria-labelledby="goals">
+          <h2 class="h2" id="goals">Що ви вивчите</h2>
+          <ul class="lesson-goals">
+            <li>що таке Canvas і чим він зручніший за звичайну розмову, коли пишете текст;</li>
+            <li>як змінити одне речення, не чіпаючи решти листа;</li>
+            <li>як повернутися до попередньої версії, якщо правка не сподобалась;</li>
+            <li>як попросити ШІ допрацювати ваш текст і зберегти ваш власний голос.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="steps">
+          <h2 class="h2" id="steps">Крок за кроком</h2>
+
+          <h3 class="lesson-step">Крок 1. Що таке Canvas</h3>
+          <p><b>Canvas</b> (з англійської — «полотно») — це аркуш, який відкривається поруч із розмовою. Текст на ньому можна правити, як у звичайному документі: виділити речення, змінити слово, попросити ШІ переписати лише один абзац. У звичайній розмові ШІ щоразу видає текст заново, а тут ви працюєте з одним листом від початку до кінця.</p>
+
+          <h3 class="lesson-step">Крок 2. Відкрийте Canvas</h3>
+          <p>Почніть нову розмову. Натисніть «+» ліворуч у полі для повідомлення й оберіть «Canvas». Праворуч з’явиться аркуш для тексту.</p>
+          <div class="shot" role="img" aria-label="Вікно ChatGPT: меню кнопки «+» у полі для повідомлення, у списку виділено «Canvas»">Місце для скриншота: меню кнопки «+» з пунктом «Canvas»</div>
+          <p class="hint">Не знайшли пункт? Просто напишіть на початку запиту: «Відкрий Canvas і…» — ШІ зрозуміє.</p>
+
+          <h3 class="lesson-step">Крок 3. Попросіть чернетку листа</h3>
+          <p>Скопіюйте промпт нижче й замініть слова в квадратних дужках своїми. Зверніть увагу: ваше ім’я й номер квартири в чат писати не треба. Залиште дужки, а справжні дані впишете вже в готовий лист.</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Відкрий Canvas і напиши офіційний лист до правління ОСББ.
+Тема: ремонт ліфта в під’їзді [номер під’їзду], ліфт не працює вже [скільки] тижнів.
+Тон: ввічливий і чіткий, без погроз.
+Формат: звертання, 2–3 короткі абзаци, прохання з терміном відповіді, підпис.
+Обмеження: до 150 слів. Підпис залиш так: [ІМ’Я], квартира [НОМЕР].</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Впізнали? Це ті самі п’ять частин доброго запиту з першого заняття: мета, обставини, тон, формат і обмеження.</p>
+
+          <h3 class="lesson-step">Крок 4. Виправте одне речення</h3>
+          <p>Прочитайте лист. Знайдіть речення, яке звучить «не по-вашому», наприклад надто канцелярське. Виділіть його мишкою. Поруч з’явиться маленьке поле: напишіть у ньому «Скажи простіше» і надішліть. ШІ змінить лише це речення, решта листа залишиться як була.</p>
+          <div class="shot" role="img" aria-label="Canvas у ChatGPT: одне речення листа виділене, поруч поле для короткого запиту">Місце для скриншота: виділене речення в Canvas і поле для запиту поруч</div>
+
+          <div class="lesson-tip">
+            <img src="../assets/img/busynka-tip.webp" alt="Бусинка підняла пальчик, ніби має ідею, і тримає планшет" width="418" height="960" loading="lazy">
+            <div class="callout callout-tip">
+              <p><b>Порада від Бусинки.</b> Перечитайте лист уголос. Якщо десь спіткнулися або так би ніколи не сказали, саме це речення й варто виправити. Слово можна змінити й вручну: просто клацніть у тексті й пишіть, як у звичайному документі.</p>
+            </div>
+          </div>
+
+          <h3 class="lesson-step">Крок 5. Поверніться до попередньої версії</h3>
+          <p>Правка вийшла гіршою, ніж було? Нічого страшного. Canvas пам’ятає попередні версії тексту. Угорі аркуша є кнопка зі стрілкою назад: вона повертає попередній варіант.</p>
+          <p class="hint">Тому сміливо пробуйте різні варіанти: зіпсувати лист назавжди не вийде.</p>
+
+          <h3 class="lesson-step">Крок 6. Тост вашим голосом</h3>
+          <p>Тепер навпаки: текст пишете ви, а ШІ лише допомагає. Напишіть кілька речень тосту так, як сказали б за столом, з вашими словечками. Потім попросіть ШІ допрацювати їх обережно:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Відкрий Canvas. Ось мій тост на 60-річчя сестри. Виправ помилки й зроби його трохи плавнішим, але залиш мої слова й мій жарт. Нічого не додавай від себе.
+
+[ваш текст тосту]</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Ключові слова тут — «залиш мої слова» і «нічого не додавай від себе». Без них ШІ охоче перепише все на свій смак.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="before-after">
+          <h2 class="h2" id="before-after">До і після</h2>
+          <div class="ba">
+            <div class="card">
+              <span class="badge-state badge-todo">До</span>
+              <p><b>Запит:</b> «напиши лист в осбб»</p>
+              <p class="hint">Відповідь вийшла загальною: без суті справи, з канцеляризмами, на пів сторінки.</p>
+            </div>
+            <div class="card">
+              <span class="badge-state badge-done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Після</span>
+              <p><b>Запит:</b> мета, обставини, тон, формат і обмеження (промпт із кроку 3) і одна точкова правка.</p>
+              <p class="hint">Відповідь — короткий ввічливий лист, який лишилося підписати.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn" role="note">
+          <svg class="ico ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.2"/></svg>
+          <div>
+            <p><b>Важливо.</b> Перечитайте лист перед відправленням: ШІ може помилитися в іменах, датах і номерах. Ім’я, номер квартири й телефон впишіть самі вже в готовий лист, поза чатом.</p>
+          </div>
+        </div>
+
+        <section class="lesson-try" aria-labelledby="try">
+          <img src="../assets/img/busynka-armchair-laptop.webp" alt="Бусинка сидить у зеленому кріслі з ноутбуком на колінах" width="696" height="960" loading="lazy">
+          <div class="callout callout-try">
+            <h2 class="lesson-try-title" id="try">Тепер спробуйте самі</h2>
+            <ol>
+              <li>Напишіть у Canvas тост на день народження близької людини: 5–6 речень і одна смішна історія.</li>
+              <li>Виділіть одне речення й попросіть зробити його теплішим.</li>
+              <li>Попросіть скоротити весь тост, а потім поверніться до попередньої версії, щоб побачити, як це працює.</li>
+            </ol>
+            <p><b>Паспорт помічника.</b> Збережіть у паспорт одну вдалу розмову: ваш запит і відповідь, яка сподобалась. Це приклад для вашого помічника, як із вами говорити.</p>
+          </div>
+        </section>
+
+        <section class="card quiz" aria-labelledby="quiz-title">
+          <h2 class="h2" id="quiz-title">Перевірте себе: 3 питання</h2>
+          <p class="hint">Оцінок немає. Це лише для вас.</p>
+
+          <fieldset class="q">
+            <legend>1. Що робить точкова правка в Canvas?</legend>
+            <label class="opt"><input type="radio" name="q1" value="ok"><span>Змінює лише виділений фрагмент</span></label>
+            <label class="opt"><input type="radio" name="q1" value="no"><span>Переписує весь лист заново</span></label>
+            <p class="explain" hidden>Ви виділяєте речення й просите змінити тільки його. Решта тексту лишається такою, як була.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. Правка не сподобалась. Що робити?</legend>
+            <label class="opt"><input type="radio" name="q2" value="ok"><span>Повернути попередню версію кнопкою зі стрілкою назад угорі Canvas</span></label>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Ніяк, доведеться писати лист знову</span></label>
+            <p class="explain" hidden>Canvas пам’ятає попередні версії, тому зіпсувати текст назавжди не вийде.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. Як попросити ШІ допрацювати ваш тост і не втратити ваш голос?</legend>
+            <label class="opt"><input type="radio" name="q3" value="no"><span>«Напиши гарний тост для сестри»</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ok"><span>«Виправ помилки, але залиш мої слова й нічого не додавай від себе»</span></label>
+            <p class="explain" hidden>Коли ви даєте свій текст і просите зберегти ваші слова, ШІ лише підправляє. Без такого прохання він напише все по-своєму.</p>
+          </fieldset>
+
+          <button type="button" class="btn btn-outline quiz-check">Перевірити відповіді</button>
+          <p class="quiz-result" role="status"></p>
+        </section>
+
+        <section class="card feedback" aria-labelledby="feedback-title">
+          <h2 class="feedback-title" id="feedback-title">Чи було заняття корисним?</h2>
+          <div class="yesno">
+            <button type="button" class="btn btn-outline" data-feedback="yes">Так</button>
+            <button type="button" class="btn btn-outline" data-feedback="no">Не дуже</button>
+          </div>
+          <p class="feedback-result" role="status"></p>
+        </section>
+
+        <div class="done-note" role="status">
+          <div class="done-note-inner" hidden>
+            <img src="../assets/img/busynka-hug-laptop.webp" alt="Бусинка від задоволення заплющила очі й обіймає ноутбук" width="720" height="960" loading="lazy">
+            <p><b>Заняття пройдене!</b> Тепер ви вмієте правити текст разом із ШІ й залишати його своїм. Наступне заняття чекає на вас, коли будете готові.</p>
+          </div>
+        </div>
+
+        <nav class="lnav" aria-label="Перехід між заняттями">
+          <a href="m1-l2.html" class="btn btn-outline prev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Попереднє заняття</a>
+          <button type="button" class="mark" aria-pressed="false" data-lesson-id="m1-l3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Позначити як пройдене</button>
+          <a href="../program.html#m1-l4" class="btn btn-primary next" aria-label="Наступне заняття: Дайджест тижня від помічника (сторінка готується, відкриється опис у програмі курсу)">Наступне заняття<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
