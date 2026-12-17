@@ -417,7 +417,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: var(--space-4);
   overflow: hidden;
 }
-.hero-art img { flex: none; height: 480px; width: auto; display: block; align-self: flex-end; margin-bottom: var(--space-2); }
+.hero-art { position: relative; }
+.hero-art img { position: absolute; right: 0; bottom: var(--space-3); height: 92%; width: auto; max-width: 80%; object-fit: contain; object-position: bottom right; display: block; }
 
 /* Хмаринка з репліками Бусинки */
 .bubble {
@@ -438,7 +439,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: inherit;
   transform: rotate(45deg);
 }
-.bubble-right { flex: none; margin-top: var(--space-8); max-width: 240px; }
+.bubble-right { position: relative; z-index: 1; margin-top: var(--space-4); max-width: 230px; }
 .bubble-right::after {
   right: calc(-1 * var(--space-3));
   top: var(--space-6);
@@ -456,6 +457,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 1023px) {
   .hero-row { padding: var(--space-6) 0 var(--space-7); gap: var(--space-6); }
+}
+/* Коли Бусинка переходить під текст — хмаринка над нею */
+@media (max-width: 1199px) {
   .hero-art { flex-basis: 100%; height: auto; flex-direction: column; align-items: stretch; padding: var(--space-4); gap: var(--space-3); }
   .hero-art .bubble-right { margin: 0 0 var(--space-2); max-width: none; }
   .hero-art .bubble-right::after {
@@ -467,7 +471,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     border-right: var(--border-w) solid var(--color-bubble-border);
     border-bottom: var(--border-w) solid var(--color-bubble-border);
   }
-  .hero-art img { height: 380px; width: 100%; object-fit: contain; align-self: center; margin: 0; }
+  .hero-art img { position: static; height: 380px; max-width: 100%; width: 100%; object-fit: contain; object-position: center; align-self: center; margin: 0; }
 }
 @media (max-width: 599px) {
   .hero-text { gap: var(--space-5); }
@@ -556,7 +560,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .safety-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; }
 .safety-art { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--space-4); align-self: stretch; }
 .safety-art .bubble { background: var(--color-surface); margin-bottom: var(--space-2); }
-.safety-art img { height: 560px; width: auto; display: block; }
+.safety-art img { height: 460px; width: auto; max-width: 100%; object-fit: contain; display: block; }
 .safety-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
 .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-5); }
 .step { display: flex; gap: var(--space-4); align-items: flex-start; }
@@ -566,7 +570,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .safety { padding: var(--space-7) 0; }
   .safety-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .safety-art { order: 2; }
-  .safety-art img { height: 360px; }
+  .safety-art img { height: 340px; }
 }
 @media (max-width: 599px) { .safety-text .btn-primary { align-self: stretch; white-space: normal; text-align: center; } }
 
@@ -582,8 +586,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: var(--space-7);
 }
 .cta-card .btn { flex: none; }
+.cta-text { flex: 1 1 auto; }
+.cta-art { flex: none; height: 240px; width: auto; display: block; margin: calc(-1 * var(--space-5)) 0; }
 @media (max-width: 1023px) {
   .cta-card { flex-direction: column; align-items: flex-start; padding: var(--space-5); gap: var(--space-5); }
+  .cta-art { height: 220px; margin: 0; align-self: center; }
 }
 @media (max-width: 599px) { .cta-card .btn { align-self: stretch; white-space: normal; text-align: center; } }
 
