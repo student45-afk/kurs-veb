@@ -32,6 +32,56 @@
     });
   }
 
+
+  // «Програма курсу»: позначки «Пройдено», загальний прогрес і «Продовжити з місця,
+  // де зупинилися» (ТЗ п. 8). Пройдені заняття ставить lesson.js у localStorage (rp-done).
+  function initCourseProgress() {
+    var text = document.querySelector('[data-course-progress-text]');
+    if (!text) return;
+    var done;
+    try { done = JSON.parse(load('rp-done') || '[]'); } catch (e) { done = []; }
+    if (!Array.isArray(done)) done = [];
+    var items = document.querySelectorAll('.lessons li[id]');
+    var total = items.length, count = 0, next = null;
+    items.forEach(function (li) {
+      var isDone = done.indexOf(li.id) !== -1;
+      if (isDone) {
+        count++;
+        var h = li.querySelector('h4');
+        if (h && !h.querySelector('.done-badge')) {
+          var badge = document.createElement('span');
+          badge.className = 'done-badge';
+          badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Пройдено';
+          h.appendChild(badge);
+        }
+      } else if (!next) {
+        next = li;
+      }
+    });
+    var label = 'Пройдено ' + count + ' з ' + total + ' занять';
+    text.textContent = 'Ваш прогрес: ' + label.charAt(0).toLowerCase() + label.slice(1);
+    var bar = document.querySelector('[data-course-progress-bar]');
+    if (bar) {
+      bar.setAttribute('aria-label', label);
+      bar.setAttribute('aria-valuenow', String(count));
+      bar.setAttribute('aria-valuemax', String(total));
+      var fill = bar.querySelector('span');
+      if (fill) fill.style.width = (total ? Math.round(count / total * 100) : 0) + '%';
+    }
+    var btn = document.querySelector('[data-course-continue]');
+    if (btn && count > 0) {
+      if (next) {
+        // Сторінка заняття, якщо вона вже є; інакше — опис заняття в програмі.
+        var page = next.querySelector('.lesson-open a');
+        btn.setAttribute('href', page ? page.getAttribute('href') : '#' + next.id);
+        btn.textContent = 'Продовжити з місця, де зупинилися';
+      } else {
+        btn.setAttribute('href', '#modules-title');
+        btn.textContent = 'Курс пройдено! Повторити заняття';
+      }
+    }
+  }
+
   function init() {
     document.querySelectorAll('[data-font-size-option]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -85,6 +135,7 @@
       });
     }
 
+    initCourseProgress();
     syncControls();
   }
 

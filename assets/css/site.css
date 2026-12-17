@@ -845,3 +845,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .lesson-safety img { height: 160px; align-self: center; }
   .trust-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Програма курсу: позначка «Пройдено» біля заняття (ставить site.js за прогресом із браузера) */
+.done-badge { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: var(--space-2); padding: 0 var(--space-3); border-radius: var(--radius-round); background: var(--color-success-bg); color: var(--color-success); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 700; white-space: nowrap; vertical-align: middle; }
+.done-badge svg { width: var(--size-icon); height: var(--size-icon); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
