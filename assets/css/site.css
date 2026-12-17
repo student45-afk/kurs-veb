@@ -368,6 +368,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: inset var(--focus-w) 0 0 var(--color-primary);
 }
 .lessons p { margin: 0; color: var(--color-text-muted); max-width: var(--measure); }
+.lessons .lesson-open { margin-top: var(--space-1); }
+.lessons .lesson-open a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 700; }
 
 /* Правила курсу */
 .rules-wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-7); }
@@ -667,3 +669,168 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 599px) { .sources { padding: var(--space-4); } }
 .article-end { margin-top: var(--space-6); }
 @media (max-width: 599px) { .article-end .btn { width: 100%; } }
+
+/* ---------- Сторінка заняття (lessons/*.html), за макетом «Заняття» ---------- */
+.ico { width: var(--size-icon); height: var(--size-icon); flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.ico-l { width: var(--size-icon-l); height: var(--size-icon-l); }
+.caption { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-muted); font-weight: 500; }
+.hint { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--color-text-muted); }
+
+.draft-note { margin: 0; padding: var(--space-3) var(--space-4); text-align: center; background: var(--color-warning-bg); color: var(--color-on-warning); }
+
+.lesson-wrap {
+  display: grid;
+  grid-template-columns: 300px minmax(0, var(--measure));
+  gap: var(--space-8);
+  justify-content: center;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-9);
+}
+.lesson { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.lesson .breadcrumbs { margin-bottom: 0; }
+.lesson p { margin: 0; }
+.lesson-head { display: flex; flex-direction: column; gap: var(--space-2); }
+.lesson-block { display: flex; flex-direction: column; gap: var(--space-4); }
+.lesson-block .h2 { margin-bottom: var(--space-1); }
+.lesson-step { margin: var(--space-4) 0 0; font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 700; }
+.lesson-goals { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Меню занять: збоку на комп’ютері */
+.drawer-btn { display: none; }
+.lesson-aside {
+  position: sticky;
+  top: var(--space-5);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-border);
+  border-radius: var(--radius-l);
+  padding: var(--space-5);
+}
+.lesson-aside-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.lesson-aside-title { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: 700; }
+.lesson-menu-close { display: none; font-size: var(--fs-caption); font-weight: 700; padding: 0 var(--space-3); gap: var(--space-1); }
+.lesson-aside-module { margin: 0; font-weight: 700; }
+.progress { display: flex; flex-direction: column; gap: var(--space-2); }
+.lesson-steps { display: flex; gap: var(--space-1); }
+.lesson-steps i { flex: 1; height: var(--bar-h); border-radius: var(--radius-xs); background: var(--color-border); border: var(--hairline) solid var(--color-border-strong); }
+.lesson-steps i.on { background: var(--color-success); border-color: var(--color-success); }
+.lesson-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.lesson-list a { display: flex; gap: var(--space-2); align-items: flex-start; min-height: var(--tap-min); padding: var(--space-2); border-radius: var(--radius-m); color: var(--color-text); text-decoration: none; }
+.lesson-list a:hover { background: var(--color-surface-alt); }
+.lesson-list a[aria-current="page"] { background: var(--color-success-bg); font-weight: 700; }
+.lesson-list .n { flex: none; width: var(--space-5); text-align: center; font-weight: 700; color: var(--color-text-muted); }
+.lesson-list .is-done .n { color: var(--color-success); }
+.lesson-aside-all { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 700; }
+
+/* Бусинка поруч із реплікою чи порадою */
+.lesson-intro, .lesson-tip, .lesson-try { display: flex; align-items: flex-end; gap: var(--space-4); }
+.lesson-intro img { height: 220px; width: auto; flex: none; }
+.lesson-tip img { height: 200px; width: auto; flex: none; }
+.lesson-try { align-items: center; }
+.lesson-try img { height: 240px; width: auto; flex: none; }
+.lesson-intro .bubble, .lesson-tip .callout, .lesson-try .callout { flex: 1 1 auto; min-width: 0; }
+.bubble-left { margin-bottom: var(--space-6); }
+.bubble-left::after {
+  left: calc(-1 * var(--space-3));
+  bottom: var(--space-6);
+  border-left: var(--border-w) solid var(--color-bubble-border);
+  border-bottom: var(--border-w) solid var(--color-bubble-border);
+}
+
+/* Скриншот: поки місце для нього */
+.shot { background: var(--color-surface-alt); border: var(--border-w) dashed var(--color-border-strong); border-radius: var(--radius-l); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: var(--space-5); text-align: center; color: var(--color-text-muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+
+/* Готовий промпт і кнопка «Скопіювати» */
+.prompt { background: var(--color-surface-alt); border-radius: var(--radius-l); padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.prompt .lbl { font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 700; color: var(--color-text-muted); }
+.prompt pre { margin: 0; font-family: var(--font-code); font-size: var(--fs-code); line-height: var(--lh-code); white-space: pre-wrap; color: var(--color-text); }
+.copy { align-self: flex-start; min-height: var(--button-h-s); padding: 0 var(--space-4); border-radius: var(--radius-m); border: var(--border-w) solid var(--color-primary); background: var(--color-surface); color: var(--color-primary); font-size: var(--fs-button); line-height: var(--lh-button); font-weight: 700; display: inline-flex; gap: var(--space-2); align-items: center; }
+.copy:hover { background: var(--color-success-bg); }
+.copy.is-done { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success); }
+
+/* П’ять частин запиту */
+.parts { margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.part { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding: var(--space-4); background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-m); }
+.part dt { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; }
+.part dd { margin: 0; }
+.part .ex { display: block; color: var(--color-text-muted); }
+.part .num { display: inline-flex; align-items: center; justify-content: center; width: var(--space-6); height: var(--space-6); flex: none; border-radius: var(--radius-round); background: var(--color-success-bg); color: var(--color-primary); }
+
+/* До і після */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.badge-state { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--fs-caption); line-height: var(--lh-caption); font-weight: 700; padding: var(--space-1) var(--space-3); border-radius: var(--radius-round); }
+.badge-done { color: var(--color-success); background: var(--color-success-bg); }
+.badge-todo { color: var(--color-text-muted); border: var(--border-w) solid var(--color-border-strong); }
+
+/* Застереження, порада, «Тепер спробуйте самі» */
+.callout { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-5); border-radius: var(--radius-l); }
+.callout > div { display: flex; flex-direction: column; gap: var(--space-2); }
+.callout-warn { background: var(--color-warning-bg); color: var(--color-on-warning); }
+.callout-tip { background: var(--color-success-bg); border: var(--border-w) solid var(--color-bubble-border); }
+.callout-try { flex-direction: column; background: var(--color-surface-alt); border-left: var(--space-2) solid var(--color-accent); }
+.callout-try ol { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.lesson-try-title { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: 700; }
+
+/* Міні-тест */
+.quiz .q { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.quiz .q + .q { margin-top: var(--space-3); }
+.quiz legend { padding: 0; margin-bottom: var(--space-2); font-weight: 700; }
+.opt { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; min-height: var(--field-h); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--color-border-strong); border-radius: var(--radius-m); background: var(--color-surface); cursor: pointer; }
+.opt:hover { background: var(--color-surface-alt); }
+.opt input { width: var(--space-5); height: var(--space-5); margin: 0; flex: none; accent-color: var(--color-primary); }
+.opt > span:not(.verdict) { flex: 1 1 12em; }
+.opt:has(input:checked) { border-color: var(--color-primary); border-width: var(--focus-w); }
+.opt:has(input:focus-visible) { outline: var(--focus-w) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.opt.is-correct { border-color: var(--color-success); background: var(--color-success-bg); border-width: var(--focus-w); }
+.opt.is-wrong { border-color: var(--color-error); background: var(--color-error-bg); border-width: var(--focus-w); }
+.opt .verdict { margin-left: auto; display: inline-flex; gap: var(--space-1); align-items: center; font-weight: 700; font-size: var(--fs-caption); white-space: nowrap; }
+.opt.is-correct .verdict { color: var(--color-success); }
+.opt.is-wrong .verdict { color: var(--color-error); }
+.explain { padding-left: var(--space-4); border-left: var(--focus-w) solid var(--color-border-strong); }
+.quiz-check { align-self: flex-start; margin-top: var(--space-3); }
+.quiz-result:empty, .feedback-result:empty { display: none; }
+.quiz-result { font-weight: 700; }
+
+/* Чи було корисним? */
+.feedback-title { margin: 0; font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: 700; }
+.yesno { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.btn-outline[aria-pressed="true"] { background: var(--color-success-bg); border-color: var(--color-success); }
+
+/* Позначено пройденим: Бусинка тихо радіє */
+.done-note-inner { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); background: var(--color-success-bg); border-radius: var(--radius-l); }
+.done-note-inner[hidden] { display: none; }
+.done-note-inner img { height: 140px; width: auto; flex: none; }
+
+/* Попереднє / Позначити як пройдене / Наступне */
+.lnav { display: grid; grid-template-columns: auto auto; grid-template-areas: "mark mark" "prev next"; gap: var(--space-4); justify-content: space-between; border-top: var(--border-w) solid var(--color-border); padding-top: var(--space-5); }
+.lnav .prev { grid-area: prev; }
+.lnav .next { grid-area: next; }
+.mark { grid-area: mark; justify-content: center; min-height: var(--button-h); padding: 0 var(--space-5); border-radius: var(--radius-m); border: var(--border-w) solid var(--color-primary); background: transparent; color: var(--color-primary); font-size: var(--fs-button); line-height: var(--lh-button); font-weight: 700; display: inline-flex; align-items: center; gap: var(--space-2); }
+.mark:hover { background: var(--color-success-bg); }
+.mark[aria-pressed="true"] { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success); }
+
+/* Планшет і телефон: меню занять — висувна панель */
+@media (max-width: 1023px) {
+  .lesson-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-top: var(--space-5); padding-bottom: var(--space-7); }
+  .drawer-btn { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--button-h); padding: 0 var(--space-4); border: var(--border-w) solid var(--color-border-strong); border-radius: var(--radius-m); background: var(--color-surface); color: var(--color-text); font-weight: 700; }
+  .drawer-btn > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .lesson-aside { display: none; }
+  .lesson-aside.is-open { display: flex; position: fixed; inset: 0; align-self: stretch; justify-self: stretch; z-index: 20; overflow-y: auto; border: 0; border-radius: 0; background: var(--color-bg); padding: var(--space-4); }
+  .lesson-menu-close { display: inline-flex; }
+}
+@media (max-width: 599px) {
+  .ba { grid-template-columns: minmax(0, 1fr); }
+  .part { grid-template-columns: minmax(0, 1fr); }
+  .lnav { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mark" "next" "prev"; }
+  .lnav .btn, .mark { width: 100%; }
+  .lesson-intro img { height: 140px; }
+  .lesson-tip img, .lesson-try img { display: none; }
+  .lesson-try .callout { flex-basis: 100%; }
+  .done-note-inner img { height: 110px; }
+}
+/* Скриншот у занятті */
+.screenshot { margin: 0; }
+.screenshot img { display: block; width: 100%; height: auto; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-l); }
