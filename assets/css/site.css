@@ -834,3 +834,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Скриншот у занятті */
 .screenshot { margin: 0; }
 .screenshot img { display: block; width: 100%; height: auto; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-l); }
+/* Обов’язкове застереження в занятті: Бусинка з табличкою і текст поруч */
+.lesson-safety { display: flex; align-items: center; gap: var(--space-4); }
+.lesson-safety img { height: 220px; width: auto; flex: none; }
+.lesson-safety .callout { flex: 1 1 auto; min-width: 0; }
+.trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.trust-grid ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+@media (max-width: 599px) {
+  .lesson-safety { flex-direction: column; align-items: stretch; }
+  .lesson-safety img { height: 160px; align-self: center; }
+  .trust-grid { grid-template-columns: minmax(0, 1fr); }
+}
