@@ -831,3 +831,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .lesson-try .callout { flex-basis: 100%; }
   .done-note-inner img { height: 110px; }
 }
+/* Скриншот у занятті */
+.screenshot { margin: 0; }
+.screenshot img { display: block; width: 100%; height: auto; border: var(--border-w) solid var(--color-border); border-radius: var(--radius-l); }
