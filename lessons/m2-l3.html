@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заняття 3. Регулярний звіт для клубу чи ОСББ — Розумний помічник</title>
+  <meta name="description" content="Модуль 2, заняття 3: анонімне опитування в Google Формах, відповіді в таблиці й проєкт у ChatGPT, який щомісяця робить звіт за одним зразком.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html" aria-current="page">Програма курсу</a>
+          <a class="nav-link" href="../articles.html">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html" aria-current="page">Програма курсу</a></li>
+          <li><a href="../articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <p class="draft-note" role="note"><b>Чернетка.</b> Текст заняття підготувала Claude (ШІ). Перед публікацією його перевіряє людина: факти, назви кнопок і скриншоти.</p>
+
+    <div class="container lesson-wrap">
+      <button type="button" class="drawer-btn" aria-expanded="false" aria-controls="lesson-menu">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Заняття модуля 2 · 3 з 4</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <nav class="lesson-aside" id="lesson-menu" aria-labelledby="lesson-menu-title">
+        <div class="lesson-aside-top">
+          <h2 class="lesson-aside-title" id="lesson-menu-title">Заняття модуля 2</h2>
+          <button type="button" class="btn btn-ghost lesson-menu-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+          </button>
+        </div>
+        <div>
+          <p class="caption">Модуль 2</p>
+          <p class="lesson-aside-module">Цифри без паніки: таблиці й перевірка даних</p>
+        </div>
+        <div class="progress">
+          <span class="caption" data-progress-text>Пройдено 0 з 4 занять</span>
+          <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="lesson-list">
+          <li data-lesson="m2-l1"><a href="m2-l1.html"><span class="n">1</span><span>Заняття 1. Комунальні платежі в цифрах</span></a></li>
+          <li data-lesson="m2-l2"><a href="m2-l2.html"><span class="n">2</span><span>Заняття 2. Сімейний бюджет у Google Таблицях</span></a></li>
+          <li data-lesson="m2-l3"><a href="m2-l3.html" aria-current="page"><span class="n">3</span><span>Заняття 3. Регулярний звіт для клубу чи ОСББ <span class="caption">— ви тут</span></span></a></li>
+          <li data-lesson="m2-l4"><a href="../program.html#m2-l4"><span class="n">4</span><span>Заняття 4. Ловець маніпуляцій <span class="caption">— сторінка готується</span></span></a></li>
+        </ol>
+        <a class="lesson-aside-all" href="../program.html">Уся програма курсу</a>
+      </nav>
+
+      <article class="lesson" aria-labelledby="lesson-title">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../program.html">Програма курсу</a></li>
+            <li><a href="../program.html#m2">Модуль 2</a></li>
+            <li><span aria-current="page">Заняття 3</span></li>
+          </ol>
+        </nav>
+
+        <header class="lesson-head">
+          <p class="caption">Модуль 2 · заняття 3 · <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> приблизно 45 хвилин</p>
+          <h1 class="h1" id="lesson-title">Регулярний звіт для клубу чи ОСББ</h1>
+          <p class="caption">Перевірено: ще ні, це чернетка</p>
+        </header>
+
+        <div class="lesson-intro">
+          <img src="../assets/img/busynka-armchair-thumbsup.webp" alt="Бусинка в зеленому кріслі підморгує й показує великий палець" width="696" height="960">
+          <div class="bubble bubble-left">
+            <p><b>Бусинка:</b> хто хоч раз збирав думки сусідів чи членів клубу, знає: половина відповідає в чаті, половина — на сходах, а підсумок ніхто не пам’ятає. Сьогодні зробимо порядок. Опитування в Google Формах збере відповіді в таблицю, а ChatGPT щомісяця робитиме з неї звіт за одним зразком.</p>
+          </div>
+        </div>
+
+        <section class="lesson-block" aria-labelledby="goals">
+          <h2 class="h2" id="goals">Що ви вивчите</h2>
+          <ul class="lesson-goals">
+            <li>як створити опитування в Google Формах і зробити його справді анонімним;</li>
+            <li>як надіслати опитування в чат і зібрати відповіді в таблицю;</li>
+            <li>як навчити ChatGPT робити звіт щомісяця за одним зразком;</li>
+            <li>як перевірити цифри у звіті й не виставити напоказ чужі секрети.</li>
+          </ul>
+          <p><b>Анонімне опитування</b> — таке, де ніхто, навіть автор, не знає, хто що відповів. <b>Зразок звіту</b> — постійний план: які розділи, у якому порядку, якої довжини. З ним звіт за січень і звіт за лютий виглядатимуть однаково, і їх легко порівняти.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="steps">
+          <h2 class="h2" id="steps">Крок за кроком</h2>
+
+          <h3 class="lesson-step">Крок 1. Складіть питання</h3>
+          <p>Хороших питань небагато: 3–5, і на кожне легко відповісти. Можна попросити ChatGPT допомогти:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Допоможи скласти 4 питання для анонімного опитування мешканців нашого будинку.
+Тема: як минув місяць і що робити далі.
+3 питання — з готовими варіантами відповіді, 1 — для вільних пропозицій, необов’язкове.
+Не питай нічого, з чого можна впізнати людину: імені, номера квартири, віку.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Для навчання візьміть наші питання — під них підготовлена навчальна таблиця з відповідями:</p>
+          <ol>
+            <li>Як ви оцінюєте прибирання під’їзду? (1 — погано, 5 — чудово)</li>
+            <li>Що найважливіше зробити наступного місяця? Варіанти: ремонт ліфта, освітлення у дворі, лавки біля під’їзду, інше.</li>
+            <li>Чи прийдете на загальні збори мешканців? Варіанти: так, ні, ще не знаю.</li>
+            <li>Ваші пропозиції (необов’язково).</li>
+          </ol>
+
+          <h3 class="lesson-step">Крок 2. Створіть форму й додайте питання</h3>
+          <p>Відкрийте сайт forms.google.com і увійдіть з обліковим записом Google — тим самим, що для пошти Gmail і Google Таблиць. Натисніть на порожню форму з великим кольоровим плюсом. Якщо Google показує все англійською, вона називається Blank form.</p>
+          <ol>
+            <li>Угорі замість «Нова форма» (Untitled form) напишіть назву: «Опитування мешканців, грудень».</li>
+            <li>Нижче, в описі, напишіть: «Опитування анонімне: ми не збираємо ні імен, ні пошти».</li>
+            <li>Натисніть на перше питання й впишіть його текст. Праворуч від тексту — список із типом питання. Для оцінки оберіть «Лінійна шкала» (Linear scale) від 1 до 5. Для питань з варіантами — «Кілька варіантів» (Multiple choice). Для пропозицій — «Абзац» (Paragraph).</li>
+            <li>Наступне питання додає кружечок із плюсом на панелі праворуч.</li>
+            <li>Унизу кожного з перших трьох питань увімкніть перемикач «Обов’язкове» (Required). Пропозиції залиште необов’язковими.</li>
+          </ol>
+          <p>Форма зберігається сама, кнопки «Зберегти» тут немає.</p>
+
+          <h3 class="lesson-step">Крок 3. Зробіть опитування анонімним і перевірте</h3>
+          <p>Слово «анонімне» в описі ще нічого не гарантує. Перевірте налаштування:</p>
+          <ol>
+            <li>Угорі форми відкрийте вкладку «Налаштування» (Settings).</li>
+            <li>Розгорніть розділ «Відповіді» (Responses).</li>
+            <li>Біля «Збирати адреси електронної пошти» (Collect email addresses) має стояти «Не збирати» (Do not collect).</li>
+          </ol>
+          <p>Тепер подивіться на форму очима сусіда: угорі є значок ока — «Попередній перегляд» (Preview). Заповніть форму один раз самі. Якщо ніде не просять імені чи пошти — усе гаразд.</p>
+
+          <h3 class="lesson-step">Крок 4. Надішліть посилання в чат</h3>
+          <ol>
+            <li>Угорі праворуч натисніть «Надіслати» (Send).</li>
+            <li>У віконці оберіть значок посилання — він схожий на ланку ланцюжка.</li>
+            <li>Поставте позначку «Скоротити URL» (Shorten URL), щоб посилання стало коротким.</li>
+            <li>Натисніть «Копіювати» (Copy) і вставте посилання в загальний чат у Viber з одним реченням: «Сусіди, відповідайте на 4 питання до 25 грудня, це анонімно».</li>
+          </ol>
+
+          <h3 class="lesson-step">Крок 5. Зберіть відповіді в таблицю</h3>
+          <p>Відповіді з’являються у формі на вкладці «Відповіді» (Responses). Там є «Зведення» (Summary) — готові діаграми з кількістю відповідей. Вони знадобляться для перевірки звіту.</p>
+          <p>Щоб отримати файл для ChatGPT, на вкладці «Відповіді» натисніть «Посилання на Таблиці» (Link to Sheets) — відповіді відкриються в Google Таблиці. Там оберіть меню «Файл» (File) → «Завантажити» (Download) → «Microsoft Excel (.xlsx)».</p>
+          <p>Поки справжніх відповідей немає, візьміть навчальну таблицю: 18 відповідей вигаданих мешканців за грудень.</p>
+          <p><a class="btn btn-outline" href="../files/m2-l3-opytuvannia-hruden.xlsx" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Завантажити відповіді на опитування (Excel, 6 КБ)</a></p>
+
+          <h3 class="lesson-step">Крок 6. Створіть проєкт зі зразком звіту</h3>
+          <p>Пам’ятаєте проєкт «Родинний літопис» із другого заняття модуля 1? Тут так само: створіть у ChatGPT новий проєкт «Щомісячний звіт ОСББ» і вставте в його інструкції зразок звіту. Інструкції проєкт пам’ятає завжди, тому щомісяця їх не треба повторювати.</p>
+          <div class="prompt">
+            <span class="lbl">Інструкції для проєкту</span>
+            <pre>Ти — секретар ради нашого будинку.
+Щомісяця я надсилатиму тобі таблицю з відповідями на анонімне опитування мешканців.
+Роби звіт завжди за цим зразком:
+1. Заголовок: «Опитування мешканців: [місяць і рік]».
+2. Скільки людей відповіли.
+3. Результати кожного питання: кількість і відсотки; для оцінки — середній бал.
+4. Пропозиції: 3–5 головних тем своїми словами, без цитат.
+5. Одне речення: що найважливіше за результатами.
+Правила:
+- лише цифри з таблиці, нічого не вигадуй; якщо даних бракує — скажи;
+- не цитуй відповіді й не згадуй подробиць, з яких можна впізнати людину: номер квартири, ім’я, хворобу;
+- пиши просто, для загального чату у Viber, до 150 слів.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+
+          <div class="lesson-tip">
+            <img src="../assets/img/busynka-tip.webp" alt="Бусинка підняла пальчик, ніби має ідею, і тримає планшет" width="418" height="960" loading="lazy">
+            <div class="callout callout-tip">
+              <p><b>Порада від Бусинки.</b> Зразок — ваш, і його можна змінити. Хочете, щоб у звіті було порівняння з минулим місяцем? Допишіть в інструкції пункт: «6. Порівняй із попереднім звітом у цьому проєкті». Головне — змінюйте зразок рідко, інакше звіти знову стануть різними.</p>
+            </div>
+          </div>
+
+          <h3 class="lesson-step">Крок 7. Отримайте звіт і перевірте його</h3>
+          <p>У проєкті почніть нову розмову. Прикріпіть таблицю кнопкою «+» біля поля для запиту, як у першому занятті модуля, і напишіть:</p>
+          <div class="prompt">
+            <span class="lbl">Запит у проєкті</span>
+            <pre>Ось відповіді на опитування за грудень 2026. Зроби звіт.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Тепер перевірте звіт так само, як перевіряли таблиці. Для навчальної таблиці правильні цифри такі:</p>
+          <ul>
+            <li>відповіли <b>18</b> людей;</li>
+            <li>прибирання під’їзду — середній бал <b>3,8</b>;</li>
+            <li>найважливіше: освітлення у дворі — 9 (50%), ремонт ліфта — 6 (33%), лавки — 2 (11%), інше — 1 (6%);</li>
+            <li>на збори: так — 11 (61%), ще не знаю — 4 (22%), ні — 3 (17%).</li>
+          </ul>
+          <p>Зі своїм опитуванням звіряйте цифри зі «Зведенням» (Summary) у формі: там Google сам порахував, скільки людей обрали кожен варіант.</p>
+          <p>І ще одна перевірка, найважливіша. Серед навчальних відповідей є пропозиція від людини, яка назвала номер своєї квартири й свою біду. У звіті для загального чату цього бути не повинно. Якщо ChatGPT це все-таки згадав — попросіть прибрати. А саму проблему передайте голові ОСББ окремо: людина просила допомоги.</p>
+          <p>Наступного місяця все простіше: відкрийте той самий проєкт, нова розмова, нова таблиця, «Ось відповіді за січень». Зразок уже там.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="before-after">
+          <h2 class="h2" id="before-after">До і після</h2>
+          <div class="ba">
+            <div class="card">
+              <span class="badge-state badge-todo">До</span>
+              <p><b>Без форми й зразка:</b> думки в чаті, підрахунок «на око», щомісяця звіт у новому вигляді.</p>
+              <p class="hint">«Більшість за освітлення», а скільки саме — ніхто не знає. А в загальний чат потрапила чиясь скарга з номером квартири.</p>
+            </div>
+            <div class="card">
+              <span class="badge-state badge-done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Після</span>
+              <p><b>Форма, таблиця, проєкт зі зразком:</b> звіт за 5 хвилин, цифри звірені зі «Зведенням».</p>
+              <p class="hint">«Освітлення у дворі — 9 із 18 (50%)». Особисте прохання пішло голові ОСББ, а не в загальний чат.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn" role="note">
+          <svg class="ico ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.2"/></svg>
+          <div>
+            <p><b>Важливо.</b> Анонімність легко зламати самому. Не питайте номера квартири, імені чи «на якому ви поверсі» — у невеликому будинку цього досить, щоб впізнати людину. І не пересилайте в загальний чат таблицю з відповідями: у вільних пропозиціях люди часто пишуть про себе більше, ніж хотіли б показати всім.</p>
+            <p>Якщо обіцяли анонімність — дотримуйтеся її до кінця, навіть коли дуже цікаво, хто що написав.</p>
+          </div>
+        </div>
+
+        <section class="lesson-try" aria-labelledby="try">
+          <img src="../assets/img/busynka-armchair-laptop.webp" alt="Бусинка сидить у зеленому кріслі з ноутбуком на колінах" width="696" height="960" loading="lazy">
+          <div class="callout callout-try">
+            <h2 class="lesson-try-title" id="try">Тепер спробуйте самі</h2>
+            <ol>
+              <li>Створіть форму з 3–4 питань для свого клубу, будинку чи родини й перевірте, що пошту вона не збирає.</li>
+              <li>Створіть проєкт зі зразком звіту й зробіть звіт за навчальною таблицею. Звірте цифри з кроком 7.</li>
+              <li>Надішліть форму 2–3 знайомим, зберіть відповіді й зробіть перший справжній звіт.</li>
+            </ol>
+            <p><b>Паспорт помічника.</b> Допишіть у паспорт зразок типової відповіді вашого помічника: які частини й у якому порядку. Наприклад, для садового помічника: «що робити цього тижня — чому — на що звернути увагу». Зразок робить відповіді передбачуваними, як ваш щомісячний звіт.</p>
+          </div>
+        </section>
+
+        <section class="card quiz" aria-labelledby="quiz-title">
+          <h2 class="h2" id="quiz-title">Перевірте себе: 3 питання</h2>
+          <p class="hint">Оцінок немає. Це лише для вас.</p>
+
+          <fieldset class="q">
+            <legend>1. Як зробити опитування справді анонімним?</legend>
+            <label class="opt"><input type="radio" name="q1" value="no"><span>Написати в описі «опитування анонімне»</span></label>
+            <label class="opt"><input type="radio" name="q1" value="ok"><span>Не збирати пошту й не питати нічого, з чого можна впізнати людину</span></label>
+            <p class="explain" hidden>Слова в описі нічого не гарантують. Анонімність — це налаштування форми й самі питання.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. Навіщо класти зразок звіту в інструкції проєкту?</legend>
+            <label class="opt"><input type="radio" name="q2" value="ok"><span>Щоб щомісяця звіт мав однаковий вигляд і його легко було порівняти</span></label>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Щоб ChatGPT рахував швидше</span></label>
+            <p class="explain" hidden>Інструкції проєкт пам’ятає завжди. Тому звіт за січень і звіт за лютий будуть зроблені за одним планом.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. Хтось в опитуванні назвав номер квартири й розповів про свою проблему. Що робити?</legend>
+            <label class="opt"><input type="radio" name="q3" value="no"><span>Процитувати у звіті, щоб усі знали</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ok"><span>Не включати в загальний звіт, а передати проблему голові окремо</span></label>
+            <p class="explain" hidden>Людина просила допомоги, а не публічності. Загальний чат читають усі сусіди.</p>
+          </fieldset>
+
+          <button type="button" class="btn btn-outline quiz-check">Перевірити відповіді</button>
+          <p class="quiz-result" role="status"></p>
+        </section>
+
+        <section class="card feedback" aria-labelledby="feedback-title">
+          <h2 class="feedback-title" id="feedback-title">Чи було заняття корисним?</h2>
+          <div class="yesno">
+            <button type="button" class="btn btn-outline" data-feedback="yes">Так</button>
+            <button type="button" class="btn btn-outline" data-feedback="no">Не дуже</button>
+          </div>
+          <p class="feedback-result" role="status"></p>
+        </section>
+
+        <div class="done-note" role="status">
+          <div class="done-note-inner" hidden>
+            <img src="../assets/img/busynka-hug-laptop.webp" alt="Бусинка від задоволення заплющила очі й обіймає ноутбук" width="720" height="960" loading="lazy">
+            <p><b>Заняття пройдене!</b> Тепер у вас є опитування, яке збирає відповіді саме, і помічник, який щомісяця робить звіт за одним зразком. Наступного разу навчимося помічати, коли цифрами маніпулюють.</p>
+          </div>
+        </div>
+
+        <nav class="lnav" aria-label="Перехід між заняттями">
+          <a href="m2-l2.html" class="btn btn-outline prev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Попереднє заняття</a>
+          <button type="button" class="mark" aria-pressed="false" data-lesson-id="m2-l3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Позначити як пройдене</button>
+          <a href="../program.html#m2-l4" class="btn btn-primary next" aria-label="Наступне заняття: Ловець маніпуляцій (сторінка готується, відкриється опис у програмі курсу)">Наступне заняття<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
