@@ -206,16 +206,40 @@
             <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
           </div>
           <p>IF означає «якщо». Формула читається так: якщо середнє (F2) більше за ліміт (E2), напиши «Понад ліміт», інакше — «У межах». Скопіюйте клітинку G2 у клітинки G3–G8, як у кроці 2, — тоді в G3 таблиця сама напише F3 і E3, у G4 — F4 і E4. Якщо в усіх рядках вийшло «Понад ліміт», ви, мабуть, вставили той самий текст формули в кожну клітинку: натисніть на G3 і перевірте, що в рядку біля <i>fx</i> стоїть F3&gt;E3. «Понад ліміт» мають отримати продукти й подарунки, а інтернет — «У межах»: 450 дорівнює ліміту, а не більше за нього.</p>
-          <p><b>Якщо копіювання клітинки не виходить</b>, ось готові формули для всіх семи рядків — у кожній свій номер рядка. Скопіюйте їх кнопкою, натисніть на G2 і вставте: таблиця розкладе рядки по клітинках G2–G8.</p>
+          <p><b>Якщо копіювання клітинки не виходить</b>, ось готова формула для кожного рядка — у кожній уже свій номер рядка. Вставляйте по одній: натисніть на клітинку, скопіюйте її формулу кнопкою «Скопіювати», вставте й натисніть Enter. Усі сім формул разом в одну клітинку вставити не вийде.</p>
           <div class="prompt">
-            <span class="lbl">Формули для клітинок G2–G8</span>
-            <pre>=IF(F2>E2; "Понад ліміт"; "У межах")
-=IF(F3>E3; "Понад ліміт"; "У межах")
-=IF(F4>E4; "Понад ліміт"; "У межах")
-=IF(F5>E5; "Понад ліміт"; "У межах")
-=IF(F6>E6; "Понад ліміт"; "У межах")
-=IF(F7>E7; "Понад ліміт"; "У межах")
-=IF(F8>E8; "Понад ліміт"; "У межах")</pre>
+            <span class="lbl">G2 — продукти</span>
+            <pre>=IF(F2&gt;E2; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G3 — комуналка</span>
+            <pre>=IF(F3&gt;E3; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G4 — ліки</span>
+            <pre>=IF(F4&gt;E4; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G5 — транспорт</span>
+            <pre>=IF(F5&gt;E5; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G6 — інтернет</span>
+            <pre>=IF(F6&gt;E6; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G7 — подарунки</span>
+            <pre>=IF(F7&gt;E7; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <div class="prompt">
+            <span class="lbl">G8 — інше</span>
+            <pre>=IF(F8&gt;E8; "Понад ліміт"; "У межах")</pre>
             <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
           </div>
           <p>Ось що має вийти в таблиці після кроків 1–4:</p>
