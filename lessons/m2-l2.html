@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заняття 2. Сімейний бюджет у Google Таблицях — Розумний помічник</title>
+  <meta name="description" content="Модуль 2, заняття 2: сімейний бюджет у Google Таблицях, формули SUM, AVERAGE та IF, пояснення формул від ChatGPT і самостійна перевірка.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html" aria-current="page">Програма курсу</a>
+          <a class="nav-link" href="../articles.html">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html" aria-current="page">Програма курсу</a></li>
+          <li><a href="../articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <p class="draft-note" role="note"><b>Чернетка.</b> Текст заняття підготувала Claude (ШІ). Перед публікацією його перевіряє людина: факти, назви кнопок і скриншоти.</p>
+
+    <div class="container lesson-wrap">
+      <button type="button" class="drawer-btn" aria-expanded="false" aria-controls="lesson-menu">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Заняття модуля 2 · 2 з 4</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <nav class="lesson-aside" id="lesson-menu" aria-labelledby="lesson-menu-title">
+        <div class="lesson-aside-top">
+          <h2 class="lesson-aside-title" id="lesson-menu-title">Заняття модуля 2</h2>
+          <button type="button" class="btn btn-ghost lesson-menu-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+          </button>
+        </div>
+        <div>
+          <p class="caption">Модуль 2</p>
+          <p class="lesson-aside-module">Цифри без паніки: таблиці й перевірка даних</p>
+        </div>
+        <div class="progress">
+          <span class="caption" data-progress-text>Пройдено 0 з 4 занять</span>
+          <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="lesson-list">
+          <li data-lesson="m2-l1"><a href="m2-l1.html"><span class="n">1</span><span>Заняття 1. Комунальні платежі в цифрах</span></a></li>
+          <li data-lesson="m2-l2"><a href="m2-l2.html" aria-current="page"><span class="n">2</span><span>Заняття 2. Сімейний бюджет у Google Таблицях <span class="caption">— ви тут</span></span></a></li>
+          <li data-lesson="m2-l3"><a href="../program.html#m2-l3"><span class="n">3</span><span>Заняття 3. Регулярний звіт для клубу чи ОСББ <span class="caption">— сторінка готується</span></span></a></li>
+          <li data-lesson="m2-l4"><a href="../program.html#m2-l4"><span class="n">4</span><span>Заняття 4. Ловець маніпуляцій <span class="caption">— сторінка готується</span></span></a></li>
+        </ol>
+        <a class="lesson-aside-all" href="../program.html">Уся програма курсу</a>
+      </nav>
+
+      <article class="lesson" aria-labelledby="lesson-title">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../program.html">Програма курсу</a></li>
+            <li><a href="../program.html#m2">Модуль 2</a></li>
+            <li><span aria-current="page">Заняття 2</span></li>
+          </ol>
+        </nav>
+
+        <header class="lesson-head">
+          <p class="caption">Модуль 2 · заняття 2 · <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> приблизно 40 хвилин</p>
+          <h1 class="h1" id="lesson-title">Сімейний бюджет у Google Таблицях</h1>
+          <p class="caption">Перевірено: ще ні, це чернетка</p>
+        </header>
+
+        <div class="lesson-intro">
+          <img src="../assets/img/busynka-armchair-thinking.webp" alt="Бусинка в зеленому кріслі задумалася, підперши підборіддя лапкою" width="700" height="960">
+          <div class="bubble bubble-left">
+            <p><b>Бусинка:</b> минулого разу рахував ChatGPT. Сьогодні рахуватиме сама таблиця — за формулами. Формула звучить страшно, але це просто коротке доручення: «додай ці числа». А якщо формула незрозуміла чи рахує дивно — попросимо ШІ пояснити її людською мовою. І обов’язково перевіримо самі.</p>
+          </div>
+        </div>
+
+        <section class="lesson-block" aria-labelledby="goals">
+          <h2 class="h2" id="goals">Що ви вивчите</h2>
+          <ul class="lesson-goals">
+            <li>як створити таблицю бюджету в Google Таблицях;</li>
+            <li>три формули: SUM (сума), AVERAGE (середнє) і IF (якщо);</li>
+            <li>як попросити ChatGPT пояснити формулу простими словами;</li>
+            <li>як знайти помилку у формулі й перевірити суму без калькулятора.</li>
+          </ul>
+          <p><b>Формула</b> — доручення таблиці порахувати щось самій. Вона завжди починається зі знака «=». <b>Клітинка</b> — одна «коробочка» таблиці. Її адреса — буква стовпчика й номер рядка: B2 — стовпчик B, рядок 2.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="steps">
+          <h2 class="h2" id="steps">Крок за кроком</h2>
+
+          <h3 class="lesson-step">Крок 1. Створіть таблицю й вставте дані</h3>
+          <p>Відкрийте сайт sheets.google.com і увійдіть з обліковим записом Google — тим самим, що для пошти Gmail. Створіть нову порожню таблицю і вгорі ліворуч замість «Таблиця без назви» напишіть «Сімейний бюджет».</p>
+          <p>Скопіюйте навчальні дані кнопкою нижче, клацніть у таблиці на першу клітинку A1 і вставте: Ctrl + V на комп’ютері або Cmd + V на Mac. Дані самі розкладуться по стовпчиках.</p>
+          <div class="prompt">
+            <span class="lbl">Дані для таблиці</span>
+            <pre>Категорія	Жовтень	Листопад	Грудень	Ліміт на місяць
+Продукти	7850	8320	9140	8000
+Комунальні	2190	3700	5280	4000
+Ліки	1420	1610	1380	1500
+Транспорт	760	820	690	900
+Зв’язок та інтернет	450	450	450	450
+Подарунки	600	300	2400	1000
+Інше	1150	870	1320	1200</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Це витрати вигаданої родини за три місяці й ліміт — скільки родина хоче витрачати щомісяця на кожну категорію.</p>
+
+          <h3 class="lesson-step">Крок 2. SUM: скільки витратили за місяць</h3>
+          <p>У клітинку A9 напишіть «Разом». У клітинку B9 введіть формулу й натисніть Enter:</p>
+          <div class="prompt">
+            <span class="lbl">Формула для клітинки B9</span>
+            <pre>=SUM(B2:B8)</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>SUM означає «сума». B2:B8 — усі клітинки від B2 до B8, тобто витрати за жовтень. Має вийти <b>14420</b>. Щоб не писати те саме для листопада й грудня, скопіюйте клітинку B9 і вставте в C9 і D9 — таблиця сама замінить B на C і D. Має вийти 16070 і 20660.</p>
+          <p><b>Перевірте самі, без калькулятора.</b> Виділіть мишкою клітинки з B2 до B8. Унизу праворуч таблиця покаже їхню суму. Вона має збігатися з тим, що в B9.</p>
+
+          <h3 class="lesson-step">Крок 3. AVERAGE: скільки в середньому на місяць</h3>
+          <p>У клітинку F1 напишіть «Середнє», а в F2 — формулу:</p>
+          <div class="prompt">
+            <span class="lbl">Формула для клітинки F2</span>
+            <pre>=AVERAGE(B2:D2)</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>AVERAGE означає «середнє»: таблиця додає витрати на продукти за три місяці й ділить на 3. Має вийти 8436,67. Скопіюйте F2 і вставте в клітинки F3–F8 — так ви отримаєте середнє для кожної категорії.</p>
+
+          <h3 class="lesson-step">Крок 4. IF: чи вклалися в ліміт</h3>
+          <p>У клітинку G1 напишіть «Статус», а в G2 — формулу:</p>
+          <div class="prompt">
+            <span class="lbl">Формула для клітинки G2</span>
+            <pre>=IF(F2>E2; "Понад ліміт"; "У межах")</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>IF означає «якщо». Формула читається так: якщо середнє (F2) більше за ліміт (E2), напиши «Понад ліміт», інакше — «У межах». Скопіюйте G2 у клітинки G3–G8. «Понад ліміт» мають отримати продукти й подарунки.</p>
+
+          <div class="lesson-tip">
+            <img src="../assets/img/busynka-tip.webp" alt="Бусинка підняла пальчик, ніби має ідею, і тримає планшет" width="418" height="960" loading="lazy">
+            <div class="callout callout-tip">
+              <p><b>Порада від Бусинки.</b> У таблицях з українськими налаштуваннями частини формули розділяють крапкою з комою «;», а ChatGPT часто пише кому «,». Якщо таблиця підкреслила формулу червоним або показала помилку, замініть коми між частинами на «;».</p>
+            </div>
+          </div>
+
+          <h3 class="lesson-step">Крок 5. Попросіть ChatGPT пояснити формулу</h3>
+          <p>Коли бачите незнайому формулу — у своїй таблиці, у файлі від онука чи в бухгалтерії ОСББ, — не гадайте. Попросіть пояснення:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Я веду сімейний бюджет у Google Таблицях.
+Поясни простими словами, без складних термінів, що робить ця формула: [вставте формулу].
+Покажи на прикладі з невеликими числами, що вона порахує.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Спробуйте з формулою з кроку 4. Потім перевірте пояснення на своїх числах: подивіться в таблиці, чи справді вийшло те, що описав ChatGPT.</p>
+
+          <h3 class="lesson-step">Крок 6. Знайдіть помилку у формулі</h3>
+          <p>Уявімо, що в сусідньому файлі за жовтень разом стоїть 13270, хоча ви знаєте, що витратили більше. У клітинці формула =SUM(B2:B7). Попросіть ChatGPT допомогти:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>У Google Таблицях витрати за місяць записані в клітинках B2–B8, по одній категорії в рядку.
+У клітинці B9 стоїть формула =SUM(B2:B7), і сума здається меншою, ніж має бути.
+Знайди помилку, поясни її простими словами й напиши правильну формулу.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>ChatGPT має помітити, що формула не бере останній рядок B8 — категорію «Інше». Виправте формулу й перевірте себе, як у кроці 2: виділіть B2–B8 і порівняйте суму внизу праворуч із B9.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="before-after">
+          <h2 class="h2" id="before-after">До і після</h2>
+          <div class="ba">
+            <div class="card">
+              <span class="badge-state badge-todo">До</span>
+              <p><b>Формулі вірять на слово:</b> =SUM(B2:B7).</p>
+              <p class="hint">За жовтень «разом 13270 грн». Категорія «Інше» на 1150 грн випала з підрахунку, і бюджет здається скромнішим, ніж є.</p>
+            </div>
+            <div class="card">
+              <span class="badge-state badge-done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Після</span>
+              <p><b>Формулу перевірили:</b> пояснення від ChatGPT і сума виділених клітинок.</p>
+              <p class="hint">=SUM(B2:B8) — разом 14420 грн, і ця цифра збігається з сумою внизу праворуч.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn" role="note">
+          <svg class="ico ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.2"/></svg>
+          <div>
+            <p><b>Важливо.</b> У таблиці бюджету достатньо категорій і сум. Не записуйте туди номери карток, паролі від банку й PIN-коди — навіть «щоб не забути».</p>
+            <p>Якщо ділитеся таблицею з родиною, давайте доступ конкретним людям за їхньою поштою, а не «всім, у кого є посилання». Посилання легко переслати далі.</p>
+          </div>
+        </div>
+
+        <section class="lesson-try" aria-labelledby="try">
+          <img src="../assets/img/busynka-armchair-laptop.webp" alt="Бусинка сидить у зеленому кріслі з ноутбуком на колінах" width="696" height="960" loading="lazy">
+          <div class="callout callout-try">
+            <h2 class="lesson-try-title" id="try">Тепер спробуйте самі</h2>
+            <ol>
+              <li>Пройдіть кроки 1–4 з навчальними даними й перевірте: разом за жовтень 14420, «Понад ліміт» — продукти й подарунки.</li>
+              <li>Замініть навчальні числа своїми витратами хоча б за один місяць і подивіться, як формули перерахують усе самі.</li>
+              <li>Знайдіть у своїй таблиці одну формулу, попросіть ChatGPT її пояснити й перевірте пояснення на своїх числах.</li>
+            </ol>
+            <p><b>Паспорт помічника.</b> Допишіть ще одне правило: «Коли пояснюєш щось складне — спершу простими словами, потім маленький приклад з числами». Так ваш помічник пояснюватиме не лише формули, а й усе інше.</p>
+          </div>
+        </section>
+
+        <section class="card quiz" aria-labelledby="quiz-title">
+          <h2 class="h2" id="quiz-title">Перевірте себе: 3 питання</h2>
+          <p class="hint">Оцінок немає. Це лише для вас.</p>
+
+          <fieldset class="q">
+            <legend>1. Що порахує формула =AVERAGE(B2:D2)?</legend>
+            <label class="opt"><input type="radio" name="q1" value="no"><span>Суму клітинок B2, C2 і D2</span></label>
+            <label class="opt"><input type="radio" name="q1" value="ok"><span>Середнє клітинок B2, C2 і D2</span></label>
+            <p class="explain" hidden>AVERAGE — середнє: таблиця додає три числа й ділить на 3. Суму рахує SUM.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. Як найшвидше перевірити, чи правильна сума у формулі?</legend>
+            <label class="opt"><input type="radio" name="q2" value="ok"><span>Виділити ці клітинки й подивитися суму внизу праворуч</span></label>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Повірити, бо таблиця не помиляється</span></label>
+            <p class="explain" hidden>Таблиця рахує точно, але лише те, що їй сказали. Якщо у формулі пропущено рядок, сума буде неправильна.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. ChatGPT дав формулу, а таблиця показує помилку. Що спробувати насамперед?</legend>
+            <label class="opt"><input type="radio" name="q3" value="no"><span>Видалити таблицю й почати спочатку</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ok"><span>Замінити коми між частинами формули на «;»</span></label>
+            <p class="explain" hidden>З українськими налаштуваннями таблиця чекає крапку з комою. Якщо не допомогло — скопіюйте ChatGPT текст помилки й попросіть пояснити.</p>
+          </fieldset>
+
+          <button type="button" class="btn btn-outline quiz-check">Перевірити відповіді</button>
+          <p class="quiz-result" role="status"></p>
+        </section>
+
+        <section class="card feedback" aria-labelledby="feedback-title">
+          <h2 class="feedback-title" id="feedback-title">Чи було заняття корисним?</h2>
+          <div class="yesno">
+            <button type="button" class="btn btn-outline" data-feedback="yes">Так</button>
+            <button type="button" class="btn btn-outline" data-feedback="no">Не дуже</button>
+          </div>
+          <p class="feedback-result" role="status"></p>
+        </section>
+
+        <div class="done-note" role="status">
+          <div class="done-note-inner" hidden>
+            <img src="../assets/img/busynka-hug-laptop.webp" alt="Бусинка від задоволення заплющила очі й обіймає ноутбук" width="720" height="960" loading="lazy">
+            <p><b>Заняття пройдене!</b> Тепер таблиця рахує за вас, а ви знаєте, як її перевірити. Наступного разу зробимо опитування й щомісячний звіт для клубу чи ОСББ.</p>
+          </div>
+        </div>
+
+        <nav class="lnav" aria-label="Перехід між заняттями">
+          <a href="m2-l1.html" class="btn btn-outline prev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Попереднє заняття</a>
+          <button type="button" class="mark" aria-pressed="false" data-lesson-id="m2-l2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Позначити як пройдене</button>
+          <a href="../program.html#m2-l3" class="btn btn-primary next" aria-label="Наступне заняття: Регулярний звіт для клубу чи ОСББ (сторінка готується, відкриється опис у програмі курсу)">Наступне заняття<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
