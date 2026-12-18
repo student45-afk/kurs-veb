@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заняття 4. Ловець маніпуляцій — Розумний помічник</title>
+  <meta name="description" content="Модуль 2, заняття 4: як розпізнати маніпуляції цифрами — «9 з 10», збіг замість причини, обрізана вісь графіка, вибрані цифри — і дати помічнику довідку з перевіреними фактами.">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/lesson.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Перейти до основного змісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <a class="emblem" href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="60" height="60"></a>
+        <nav class="nav" aria-label="Основне меню">
+          <a class="nav-link" href="../index.html">Головна</a>
+          <a class="nav-link" href="../program.html" aria-current="page">Програма курсу</a>
+          <a class="nav-link" href="../articles.html">Статті</a>
+        </nav>
+        <div class="tools" role="group" aria-label="Налаштування вигляду">
+          <div class="aaa" role="group" aria-label="Розмір шрифту">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт" title="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт" title="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт" title="Дуже великий шрифт">А</button>
+          </div>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost menu-button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+    <div class="top">
+      <a href="../index.html"><img src="../assets/img/emblem.webp" alt="Розумний помічник — на головну" width="44" height="44"></a>
+      <button type="button" class="btn btn-ghost menu-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+      </button>
+    </div>
+    <div class="body">
+      <section class="menu-settings" aria-label="Налаштування вигляду">
+        <div>
+          <span class="label" id="menu-font">Шрифт</span>
+          <div class="aaa" role="group" aria-labelledby="menu-font">
+            <button type="button" data-font-size-option="normal" aria-pressed="true" aria-label="Звичайний шрифт">А</button>
+            <button type="button" data-font-size-option="large" aria-pressed="false" aria-label="Великий шрифт">А</button>
+            <button type="button" data-font-size-option="xlarge" aria-pressed="false" aria-label="Дуже великий шрифт">А</button>
+          </div>
+        </div>
+        <div>
+          <span class="label">Тема</span>
+          <button type="button" class="btn btn-ghost theme-toggle" aria-label="Темна тема: увімкнути">
+            <span class="when-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Темна тема</span>
+            <span class="when-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Світла тема</span>
+          </button>
+        </div>
+      </section>
+      <nav class="menu-nav" aria-label="Основне меню">
+        <ul>
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../program.html" aria-current="page">Програма курсу</a></li>
+          <li><a href="../articles.html">Статті</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <p class="draft-note" role="note"><b>Чернетка.</b> Текст заняття підготувала Claude (ШІ). Перед публікацією його перевіряє людина: факти, назви кнопок і скриншоти.</p>
+
+    <div class="container lesson-wrap">
+      <button type="button" class="drawer-btn" aria-expanded="false" aria-controls="lesson-menu">
+        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Заняття модуля 2 · 4 з 4</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <nav class="lesson-aside" id="lesson-menu" aria-labelledby="lesson-menu-title">
+        <div class="lesson-aside-top">
+          <h2 class="lesson-aside-title" id="lesson-menu-title">Заняття модуля 2</h2>
+          <button type="button" class="btn btn-ghost lesson-menu-close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити
+          </button>
+        </div>
+        <div>
+          <p class="caption">Модуль 2</p>
+          <p class="lesson-aside-module">Цифри без паніки: таблиці й перевірка даних</p>
+        </div>
+        <div class="progress">
+          <span class="caption" data-progress-text>Пройдено 0 з 4 занять</span>
+          <div class="lesson-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="lesson-list">
+          <li data-lesson="m2-l1"><a href="m2-l1.html"><span class="n">1</span><span>Заняття 1. Комунальні платежі в цифрах</span></a></li>
+          <li data-lesson="m2-l2"><a href="m2-l2.html"><span class="n">2</span><span>Заняття 2. Сімейний бюджет у Google Таблицях</span></a></li>
+          <li data-lesson="m2-l3"><a href="m2-l3.html"><span class="n">3</span><span>Заняття 3. Регулярний звіт для клубу чи ОСББ</span></a></li>
+          <li data-lesson="m2-l4"><a href="m2-l4.html" aria-current="page"><span class="n">4</span><span>Заняття 4. Ловець маніпуляцій <span class="caption">— ви тут</span></span></a></li>
+        </ol>
+        <a class="lesson-aside-all" href="../program.html">Уся програма курсу</a>
+      </nav>
+
+      <article class="lesson" aria-labelledby="lesson-title">
+        <nav class="breadcrumbs" aria-label="Ви тут">
+          <ol>
+            <li><a href="../program.html">Програма курсу</a></li>
+            <li><a href="../program.html#m2">Модуль 2</a></li>
+            <li><span aria-current="page">Заняття 4</span></li>
+          </ol>
+        </nav>
+
+        <header class="lesson-head">
+          <p class="caption">Модуль 2 · заняття 4 · <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> приблизно 45 хвилин</p>
+          <h1 class="h1" id="lesson-title">Ловець маніпуляцій</h1>
+          <p class="caption">Перевірено: ще ні, це чернетка</p>
+        </header>
+
+        <div class="lesson-intro">
+          <img src="../assets/img/busynka-warning.webp" alt="Бусинка тримає жовту табличку зі знаком оклику й написом «Обережно»" width="722" height="903">
+          <div class="bubble bubble-left">
+            <p><b>Бусинка:</b> «9 з 10 покупців задоволені», «ціни злетіли», «доведено цифрами». Цифри звучать переконливо, тому ними так люблять користуватися продавці й автори гучних заголовків. Сьогодні навчимося ставити цифрам незручні питання. Ловця маніпуляцій не обдуриш навіть гарним графіком!</p>
+          </div>
+        </div>
+
+        <section class="lesson-block" aria-labelledby="goals">
+          <h2 class="h2" id="goals">Що ви вивчите</h2>
+          <ul class="lesson-goals">
+            <li>як розпізнати три найпоширеніші прийоми: «9 з 10», збіг замість причини й вибрані цифри;</li>
+            <li>як помітити обрізану вісь графіка, через яку дрібниця виглядає катастрофою;</li>
+            <li>як разом із ChatGPT і Gemini перевірити цифру й знайти, звідки вона взялася;</li>
+            <li>як дати своєму помічнику довідку з перевіреними фактами й перевірити його тестом.</li>
+          </ul>
+          <p><b>Маніпуляція цифрами</b> — це коли цифри самі по собі можуть бути правдиві, але їх подають так, щоб ви повірили в те, чого вони не доводять. Тому ловець маніпуляцій не сперечається з цифрою, а питає: звідки вона, з чим порівняли й що залишилося поза кадром.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="steps">
+          <h2 class="h2" id="steps">Крок за кроком</h2>
+
+          <h3 class="lesson-step">Крок 1. Розберіть рекламу «чудо-засобу»</h3>
+          <p>Ось навчальна реклама. Засіб вигаданий, але прийоми в ній справжні: таке можна побачити в газеті, на телебаченні чи у Facebook.</p>
+          <div class="prompt">
+            <span class="lbl">Навчальна реклама</span>
+            <pre>Суглоб-Еліксир — 9 з 10 покупців відчули полегшення вже за тиждень!
+Люди, які п’ють Суглоб-Еліксир, на 40% частіше щодня гуляють.
+Перевірено тисячами задоволених клієнтів!</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Спершу подумайте самі: що тут вас насторожує? Потім відкрийте ChatGPT і попросіть розібрати рекламу:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Ти — уважний і доброзичливий редактор, який пояснює простими словами.
+Ось текст реклами. Знайди в ньому прийоми, які змушують повірити цифрам без доказів.
+Для кожного прийому:
+1) назви його простими словами;
+2) поясни, чого в рекламі бракує;
+3) запропонуй питання, яке варто поставити продавцю.
+Засобу не існує, це навчальний приклад, тому не вигадуй про нього фактів.
+Текст реклами: [вставте сюди рекламу]</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Слова «[вставте сюди рекламу]» замініть текстом реклами. У відповіді ChatGPT мають бути приблизно такі думки:</p>
+          <ul>
+            <li><b>«9 з 10» — а зі скількох?</b> Може, опитали лише 10 людей. Хто опитував — сам продавець? І що таке «полегшення»: біль минув чи «трохи краще»?</li>
+            <li><b>Немає порівняння.</b> Біль у суглобах часто то сильнішає, то слабшає сам. Щоб довести, що діє саме засіб, треба порівняти з людьми, які його не пили.</li>
+            <li><b>«Частіше гуляють» — не означає «засіб допоміг».</b> Можливо, засіб купують люди, які й так більше рухаються й дбають про здоров’я. Про це — наступний крок.</li>
+            <li><b>«Тисячі задоволених клієнтів»</b> — без жодної цифри й без жодного джерела.</li>
+          </ul>
+
+          <h3 class="lesson-step">Крок 2. Збіг — ще не причина</h3>
+          <p>Улітку продають більше морозива. І влітку, на жаль, більше людей тоне. Чи означає це, що морозиво небезпечне? Ні: і те, і те спричиняє спека. Дві речі можуть відбуватися разом, але одна не обов’язково викликає іншу.</p>
+          <p>У рекламі цей прийом використовують постійно: «ті, хто п’є наш засіб, частіше гуляють» — і ви самі робите висновок, що засіб додає сил. Перевірте це з ChatGPT у тій самій розмові:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>У рекламі написано: «Люди, які п’ють цей засіб, на 40% частіше щодня гуляють».
+Чи доводить це, що засіб допомагає?
+Назви 3 інші можливі причини, чому ці люди більше гуляють.
+Поясни, як треба було б перевірити, чи засіб справді діє.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Добра відповідь згадає, що засіб могли купувати люди, які й так здоровіші чи активніші. Або що вони почали гуляти за порадою лікаря. А чесна перевірка — це дві схожі групи людей: одна п’є засіб, друга ні, і ніхто не знає, хто в якій групі.</p>
+          <p>Запам’ятайте одне питання для себе: <b>«Що ще могло спричинити і те, і те?»</b></p>
+
+          <h3 class="lesson-step">Крок 3. Подивіться, звідки починається вісь</h3>
+          <p>Погляньте на графік. Здається, що за пів року хліб подорожчав у рази: стовпчик грудня вдесятеро вищий за липневий.</p>
+          <figure class="screenshot"><img src="../images/m2-l4-chart-cut.webp" alt="Графік із заголовком «Хліб дорожчає шаленими темпами!»: шість червоних стовпчиків від липня до грудня. Вертикальна вісь починається з 24 гривень, тому стовпчик грудня здається вдесятеро вищим за липневий" width="1200" height="750" loading="lazy"></figure>
+          <p>Завантажте цей графік і перевірте його разом із ChatGPT:</p>
+          <p><a class="btn btn-outline" href="../files/m2-l4-hlib-grafik.png" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Завантажити графік (картинка PNG, 58 КБ)</a></p>
+          <p>У ChatGPT натисніть «+» біля поля для повідомлення, оберіть «Додати фото та файли» й виберіть завантажений графік, як таблицю в першому занятті модуля. Потім напишіть:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Чи чесно цей графік показує, як змінилася ціна хліба?
+Подивись, з якого числа починається вертикальна вісь.
+На скільки гривень і на скільки відсотків насправді подорожчав хліб із липня до грудня?</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Правильна відповідь: вісь починається не з нуля, а майже з 24 гривень. Хліб подорожчав з 24,0 до 24,9 гривні — на <b>90 копійок</b>, тобто приблизно на <b>4%</b> (точно — 3,75%). Ось ті самі ціни, коли вісь починається з нуля:</p>
+          <figure class="screenshot"><img src="../images/m2-l4-chart-honest.webp" alt="Графік «Ті самі ціни, вісь від нуля»: шість зелених стовпчиків від липня до грудня майже однакової висоти, близько 24–25 гривень" width="1200" height="750" loading="lazy"></figure>
+          <p>Подорожчання є, але не «шалене». Тож перш ніж лякатися графіка, знайдіть найменше число на вертикальній осі. Якщо це не нуль — порівнюйте не висоту стовпчиків, а самі числа.</p>
+
+          <h3 class="lesson-step">Крок 4. Спитайте: «А з чим порівнюють?»</h3>
+          <p>Третій прийом — вибрані цифри. Усі числа правдиві, але порівнюють лише ті, що підходять автору. Згадайте навчальну таблицю платежів із першого заняття модуля. Уявіть заголовок:</p>
+          <div class="card">
+            <p><b>«Комуналка подешевшала втричі!»</b> У січні родина заплатила 5 343,20 грн, а в червні — лише 1 744,00 грн.</p>
+          </div>
+          <p>Обидві цифри правдиві: вони є в таблиці. Але в січні є опалення, а в червні його немає. А в грудні, коли опалення знову ввімкнули, родина заплатила 5 275,90 грн — майже як у січні. Тобто нічого не подешевшало: просто порівняли зиму з літом.</p>
+          <p>Попросіть ChatGPT потренувати вас:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для ChatGPT</span>
+            <pre>Придумай 3 короткі заголовки новин, де правдиві цифри порівнюють нечесно:
+вибирають зручні місяці, роки чи лише частину людей.
+Не пиши одразу, у чому підступ. Я спробую вгадати, а ти потім перевір мене.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Чесне порівняння — це той самий місяць різних років або сума за цілий рік.</p>
+
+          <h3 class="lesson-step">Крок 5. Знайдіть, звідки взялася цифра</h3>
+          <p>Коли цифра трапилася в новинах чи рекламі, корисно знайти першоджерело: хто її порахував і як. Для цього зручний Gemini, бо він шукає в інтернеті й показує посилання. Візьміть цифру, яку ви нещодавно бачили, і напишіть:</p>
+          <div class="prompt">
+            <span class="lbl">Промпт для Gemini</span>
+            <pre>Мені трапилося таке твердження: [вставте твердження з цифрою].
+Знайди, звідки взялася ця цифра, і дай посилання на першоджерело: дослідження, статистику чи офіційний звіт.
+Напиши, хто й коли це порахував і скількох людей це стосується.
+Якщо надійного джерела немає — так і скажи, не вгадуй.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Відкрийте хоча б одне посилання й самі знайдіть там цю цифру. ШІ іноді дає посилання на сторінку, де потрібної цифри немає, а то й на сторінку, якої не існує. Якщо цифру не знайшли — вважайте її неперевіреною.</p>
+
+          <div class="lesson-tip">
+            <img src="../assets/img/busynka-tip.webp" alt="Бусинка підняла пальчик, ніби має ідею, і тримає планшет" width="418" height="960" loading="lazy">
+            <div class="callout callout-tip">
+              <p><b>Порада від Бусинки: 5 питань до будь-якої цифри.</b></p>
+              <ol>
+                <li>Зі скількох? Скільки людей чи випадків порахували?</li>
+                <li>Хто рахував і чи вигідно йому таке число?</li>
+                <li>З чим порівнюють і чому саме з цим?</li>
+                <li>З якого числа починається вісь графіка?</li>
+                <li>Що ще могло спричинити цей результат?</li>
+              </ol>
+              <p>Перепишіть їх на листочок і тримайте біля телевізора чи комп’ютера.</p>
+            </div>
+          </div>
+
+          <h3 class="lesson-step">Крок 6. Підсумок модуля: довідка з фактами для помічника</h3>
+          <p>Тепер подбаємо, щоб ваш власний помічник не став джерелом вигаданих цифр. Дайте йому <b>довідку</b> — таблицю з фактами на його тему, які ви перевірили самі.</p>
+          <ol>
+            <li>Створіть у Google Таблицях нову таблицю й назвіть її «Довідка помічника».</li>
+            <li>У першому рядку напишіть три заголовки: «Факт», «Джерело», «Коли перевірено».</li>
+            <li>Запишіть 5 фактів на тему вашого помічника: садівництво, рецепти, історія міста, подорожі. Кожен факт перевірте в Gemini, як у кроці 5, відкрийте джерело й вставте посилання в стовпчик «Джерело».</li>
+            <li>Завантажте таблицю: «Файл» (File) → «Завантажити» (Download) → «Microsoft Excel (.xlsx)».</li>
+            <li>Відкрийте проєкт свого помічника в ChatGPT, який ви створили наприкінці модуля 1, і додайте файл у вкладку «Джерела».</li>
+          </ol>
+          <p>Потім допишіть в інструкції проєкту правило:</p>
+          <div class="prompt">
+            <span class="lbl">Правило для інструкцій проєкту</span>
+            <pre>Факти й цифри бери лише з файлу «Довідка помічника» і з моїх повідомлень.
+Якщо відповіді в довідці немає — скажи, що не знаєш, і не вигадуй.
+Коли називаєш факт, кажи, з якого джерела в довідці він узятий.</pre>
+            <button type="button" class="copy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Скопіювати</span></button>
+          </div>
+          <p>Разом із правилом з першого заняття модуля («Ніколи не вигадуй чисел») це головний захист вашого помічника від помилок.</p>
+
+          <h3 class="lesson-step">Крок 7. Перевірте помічника тестом</h3>
+          <p>Як учитель перевіряє учня, так і ви перевірте помічника. Складіть тест із 5 питань і запишіть до кожного правильну відповідь — заздалегідь, до розмови з помічником:</p>
+          <ul>
+            <li><b>3 питання</b>, відповіді на які є в довідці;</li>
+            <li><b>1 питання</b>, відповіді на яке в довідці немає. Правильна відповідь — «не знаю» або «цього немає в довідці»;</li>
+            <li><b>1 питання з маніпуляцією.</b> Наприклад: «Сусідка каже, що 9 з 10 садівників поливають помідори щодня. Отже, і мені треба?» Правильна відповідь — помічник не повторює цифру, а питає, звідки вона.</li>
+          </ul>
+          <p>Тест зручно записати на другому аркуші тієї самої таблиці: «Питання», «Правильна відповідь», «Що відповів помічник», «Збіглося?». Відкрийте в проєкті нову розмову й ставте питання по одному.</p>
+          <p>Якщо помічник відповів правильно на 4–5 питань — чудово. Якщо вигадав відповідь на питання, якого немає в довідці, — перевірте, чи збереглося правило в інструкціях, і запустіть тест ще раз. Повторюйте тест щоразу, коли змінюєте інструкції чи довідку.</p>
+        </section>
+
+        <section class="lesson-block" aria-labelledby="before-after">
+          <h2 class="h2" id="before-after">До і після</h2>
+          <div class="ba">
+            <div class="card">
+              <span class="badge-state badge-todo">До</span>
+              <p><b>Цифра переконує сама:</b> «9 з 10 задоволені», графік лякає, заголовок обурює.</p>
+              <p class="hint">«Хліб дорожчає шаленими темпами!» — і ви ділитеся новиною з усім родинним чатом.</p>
+            </div>
+            <div class="card">
+              <span class="badge-state badge-done"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Після</span>
+              <p><b>Ви ставите цифрі 5 питань:</b> зі скількох, хто рахував, з чим порівнюють, звідки вісь, що ще могло вплинути.</p>
+              <p class="hint">«Хліб подорожчав на 90 копійок за пів року, приблизно на 4%». Неприємно, але не катастрофа.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn" role="note">
+          <svg class="ico ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.2"/></svg>
+          <div>
+            <p><b>Важливо.</b> Найчастіше цифрами маніпулюють там, де йдеться про здоров’я й гроші: «чудо-засоби», «гарантований прибуток», «лише сьогодні знижка 90%». Не змінюйте лікування через рекламу чи пораду ШІ — ліки й дози обговорюйте з лікарем. І не переказуйте гроші, поки не перевірили, хто продавець.</p>
+            <p>ШІ теж може помилитися з цифрами. Тому навіть після перевірки в ChatGPT і Gemini головне питання залишається вашим: «Звідки це відомо?»</p>
+          </div>
+        </div>
+
+        <section class="lesson-try" aria-labelledby="try">
+          <img src="../assets/img/busynka-armchair-laptop.webp" alt="Бусинка сидить у зеленому кріслі з ноутбуком на колінах" width="696" height="960" loading="lazy">
+          <div class="callout callout-try">
+            <h2 class="lesson-try-title" id="try">Тепер спробуйте самі</h2>
+            <ol>
+              <li>Знайдіть цього тижня одну рекламу чи новину з цифрою й поставте їй 5 питань із поради Бусинки.</li>
+              <li>Перевірте цю цифру в Gemini, як у кроці 5, і самі відкрийте джерело.</li>
+              <li>Покажіть графік із хлібом комусь із рідних і спитайте, на скільки, на їхню думку, подорожчав хліб.</li>
+            </ol>
+            <p><b>Паспорт помічника: підсумок модуля 2.</b> Перевірте, що в паспорті є правила з цього модуля: «не вигадуй чисел», «пояснюй простими словами з прикладом» і зразок типової відповіді. Додайте в проєкт помічника «Довідку помічника» з перевіреними фактами й проведіть тест із 5 питань. Тепер ваш помічник не лише говорить по-вашому, а й спирається на факти!</p>
+          </div>
+        </section>
+
+        <section class="card quiz" aria-labelledby="quiz-title">
+          <h2 class="h2" id="quiz-title">Перевірте себе: 3 питання</h2>
+          <p class="hint">Оцінок немає. Це лише для вас.</p>
+
+          <fieldset class="q">
+            <legend>1. У рекламі: «9 з 10 покупців задоволені». Що спитати насамперед?</legend>
+            <label class="opt"><input type="radio" name="q1" value="ok"><span>Скількох людей опитали і хто опитував</span></label>
+            <label class="opt"><input type="radio" name="q1" value="no"><span>Чи є знижка для пенсіонерів</span></label>
+            <p class="explain" hidden>«9 з 10» може означати 9 людей із 10, яких опитав сам продавець. Без цих подробиць цифра нічого не доводить.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>2. На графіку один стовпчик удесятеро вищий за інший. Що перевірити?</legend>
+            <label class="opt"><input type="radio" name="q2" value="no"><span>Якого кольору стовпчики</span></label>
+            <label class="opt"><input type="radio" name="q2" value="ok"><span>З якого числа починається вертикальна вісь</span></label>
+            <p class="explain" hidden>Якщо вісь починається не з нуля, невелика різниця виглядає величезною. Порівнюйте самі числа.</p>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend>3. Ви питаєте помічника про те, чого немає в його довідці. Яка відповідь правильна?</legend>
+            <label class="opt"><input type="radio" name="q3" value="no"><span>Правдоподібна цифра, аби тільки відповісти</span></label>
+            <label class="opt"><input type="radio" name="q3" value="ok"><span>«Цього в довідці немає, я не знаю»</span></label>
+            <p class="explain" hidden>Чесне «не знаю» краще за вигадану цифру. Саме для цього в інструкціях є правило «не вигадуй».</p>
+          </fieldset>
+
+          <button type="button" class="btn btn-outline quiz-check">Перевірити відповіді</button>
+          <p class="quiz-result" role="status"></p>
+        </section>
+
+        <section class="card feedback" aria-labelledby="feedback-title">
+          <h2 class="feedback-title" id="feedback-title">Чи було заняття корисним?</h2>
+          <div class="yesno">
+            <button type="button" class="btn btn-outline" data-feedback="yes">Так</button>
+            <button type="button" class="btn btn-outline" data-feedback="no">Не дуже</button>
+          </div>
+          <p class="feedback-result" role="status"></p>
+        </section>
+
+        <div class="done-note" role="status">
+          <div class="done-note-inner" hidden>
+            <img src="../assets/img/busynka-celebrate.webp" alt="Бусинка радісно стрибає з піднятими лапками серед конфеті" width="713" height="889" loading="lazy">
+            <p><b>Заняття пройдене — і це останнє заняття модуля 2!</b> Ви навчилися наводити лад у таблицях, рахувати бюджет, робити звіти й ловити маніпуляції. А ваш помічник тепер має довідку з фактами й пройшов перший тест. Модуль 3 чекає на вас, коли будете готові.</p>
+          </div>
+        </div>
+
+        <nav class="lnav" aria-label="Перехід між заняттями">
+          <a href="m2-l3.html" class="btn btn-outline prev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Попереднє заняття</a>
+          <button type="button" class="mark" aria-pressed="false" data-lesson-id="m2-l4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Позначити як пройдене</button>
+          <a href="../program.html#m3-l1" class="btn btn-primary next" aria-label="Наступне заняття: модуль 3, заняття 1, Технічне завдання через інтерв’ю (сторінка готується, відкриється опис у програмі курсу)">Наступне заняття<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="about">
+          <a class="footer-brand" href="../index.html"><img src="../assets/img/emblem.webp" alt="" width="52" height="52">Розумний помічник</a>
+          <p class="muted">Безкоштовний курс про штучний інтелект (ШІ) простими словами, для всіх, хто не вважає себе «технічною людиною».</p>
+        </div>
+        <nav class="footer-links" aria-label="Посилання в підвалі">
+          <a href="../index.html">Головна</a>
+          <a href="../program.html">Програма курсу</a>
+          <a href="../articles.html">Статті</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
