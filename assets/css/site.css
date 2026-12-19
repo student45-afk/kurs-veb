@@ -298,7 +298,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .progress-card .info { flex: 1 1 260px; display: flex; flex-direction: column; gap: var(--space-3); }
 .progress-bar { height: var(--bar-h); border-radius: var(--radius-s); background: var(--color-border); display: flex; overflow: hidden; }
 .progress-bar span { border-radius: var(--radius-s); background: var(--color-primary); }
-@media (max-width: 599px) { .progress-card .btn-primary { width: 100%; } }
+.progress-card .continue { flex: 0 1 340px; display: flex; flex-direction: column; gap: var(--space-2); }
+.continue-title { margin: 0; }
+.continue-next { font-weight: 700; color: var(--color-primary); }
+@media (max-width: 599px) { .progress-card .continue, .progress-card .btn-primary { width: 100%; flex-basis: 100%; } }
 
 /* «Програма курсу»: швидкий перехід до занять потрібного модуля */
 .module-jump { margin-top: var(--space-5); }
