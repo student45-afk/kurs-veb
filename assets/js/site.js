@@ -33,8 +33,8 @@
   }
 
 
-  // «Програма курсу»: позначки «Пройдено», загальний прогрес і «Продовжити з місця,
-  // де зупинилися» (ТЗ п. 8). Пройдені заняття ставить lesson.js у localStorage (rp-done).
+  // «Програма курсу»: позначки «Пройдено», загальний прогрес і «Продовжити далі»
+  // (ТЗ п. 8). Пройдені заняття ставить lesson.js у localStorage (rp-done).
   function initCourseProgress() {
     var text = document.querySelector('[data-course-progress-text]');
     if (!text) return;
@@ -74,7 +74,7 @@
         // Сторінка заняття, якщо вона вже є; інакше — опис заняття в програмі.
         var page = next.querySelector('.lesson-open a');
         btn.setAttribute('href', page ? page.getAttribute('href') : '#' + next.id);
-        btn.textContent = 'Продовжити з місця, де зупинилися';
+        btn.textContent = 'Продовжити далі';
       } else {
         btn.setAttribute('href', '#modules-title');
         btn.textContent = 'Курс пройдено! Повторити заняття';
