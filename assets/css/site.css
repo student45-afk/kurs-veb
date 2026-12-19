@@ -300,6 +300,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .progress-bar span { border-radius: var(--radius-s); background: var(--color-primary); }
 @media (max-width: 599px) { .progress-card .btn-primary { width: 100%; } }
 
+/* «Програма курсу»: швидкий перехід до занять потрібного модуля */
+.module-jump { margin-top: var(--space-5); }
+.module-jump-title { margin: 0 0 var(--space-3); font-weight: 700; }
+.module-jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 599px) { .module-jump li, .module-jump .btn { width: 100%; } }
+.module, #modules-title { scroll-margin-top: var(--space-5); }
+
 /* Наскрізний проєкт: 4 картки */
 .stage-grid { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 @media (max-width: 1023px) { .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
