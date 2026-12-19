@@ -33,8 +33,8 @@
   }
 
 
-  // «Програма курсу»: позначки «Пройдено», загальний прогрес і «Продовжити з місця,
-  // де зупинилися» (ТЗ п. 8). Пройдені заняття ставить lesson.js у localStorage (rp-done).
+  // «Програма курсу»: позначки «Пройдено», загальний прогрес і кнопка повернення
+  // до останнього відкритого заняття (ТЗ п. 8). Пройдені заняття ставить lesson.js у localStorage (rp-done).
   function initCourseProgress() {
     var text = document.querySelector('[data-course-progress-text]');
     if (!text) return;
@@ -68,18 +68,53 @@
       var fill = bar.querySelector('span');
       if (fill) fill.style.width = (total ? Math.round(count / total * 100) : 0) + '%';
     }
+    // Кнопка веде до останнього відкритого заняття (rp-last ставить lesson.js) і називає його,
+    // а під нею — посилання на перше непройдене заняття, якщо це інше заняття.
     var btn = document.querySelector('[data-course-continue]');
-    if (btn && count > 0) {
+    if (!btn) return;
+    var titleEl = document.querySelector('[data-course-continue-title]');
+    var nextEl = document.querySelector('[data-course-next]');
+    var last = load('rp-last');
+    var lastLi = last && /^m\d+-l\d+$/.test(last) ? document.getElementById(last) : null;
+    if (lastLi && !lastLi.querySelector('.lesson-open a')) lastLi = null;
+
+    if (lastLi) {
+      btn.setAttribute('href', lessonHref(lastLi));
+      btn.textContent = 'Повернутися до заняття';
+      if (titleEl) { titleEl.textContent = lessonName(lastLi) + ' — ' + lessonTitle(lastLi); titleEl.hidden = false; }
+      if (nextEl && next && next !== lastLi) {
+        nextEl.setAttribute('href', lessonHref(next));
+        nextEl.textContent = 'Далі за програмою: ' + lessonName(next) + '\u00a0→';
+        nextEl.hidden = false;
+      }
+    } else if (count > 0) {
       if (next) {
-        // Сторінка заняття, якщо вона вже є; інакше — опис заняття в програмі.
-        var page = next.querySelector('.lesson-open a');
-        btn.setAttribute('href', page ? page.getAttribute('href') : '#' + next.id);
-        btn.textContent = 'Продовжити з місця, де зупинилися';
+        btn.setAttribute('href', lessonHref(next));
+        btn.textContent = 'Продовжити навчання';
+        if (titleEl) { titleEl.textContent = lessonName(next) + ' — ' + lessonTitle(next); titleEl.hidden = false; }
       } else {
         btn.setAttribute('href', '#modules-title');
         btn.textContent = 'Курс пройдено! Повторити заняття';
       }
     }
+  }
+
+  // «Модуль 1 · Заняття 3» з id m1-l3.
+  function lessonName(li) {
+    var m = li.id.match(/^m(\d+)-l(\d+)$/);
+    return m ? 'Модуль ' + m[1] + ' · Заняття ' + m[2] : '';
+  }
+  // Назва заняття з програми: текст заголовка після «Заняття N — ».
+  function lessonTitle(li) {
+    var h = li.querySelector('.lesson-anchor');
+    var t = h ? h.textContent : '';
+    var i = t.indexOf('—');
+    return (i === -1 ? t : t.slice(i + 1)).trim();
+  }
+  // Сторінка заняття, якщо вона вже є; інакше — опис заняття в програмі.
+  function lessonHref(li) {
+    var page = li.querySelector('.lesson-open a');
+    return page ? page.getAttribute('href') : '#' + li.id;
   }
 
   function init() {

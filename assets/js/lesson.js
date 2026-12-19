@@ -210,7 +210,14 @@
     });
   }
 
+  // Останнє відкрите заняття: «Програма курсу» покаже кнопку повернення саме до нього.
+  function rememberLesson() {
+    var btn = document.querySelector('.mark[data-lesson-id]');
+    if (btn) save('rp-last', btn.getAttribute('data-lesson-id'));
+  }
+
   function init() {
+    rememberLesson();
     initCopy();
     initQuiz();
     initMark();
